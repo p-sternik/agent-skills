@@ -16,7 +16,7 @@ Start with the user's account of their work. Verify only what changes the propos
 
 ## Interaction
 
-Use the first substantive user message's language for conversation, UI and reports unless explicitly overridden. Keep it until changed; default to English. Ignore source language when choosing. Use short, active, single-idea sentences (STE80). Write agent instructions in English, including playbooks and embedded steps. Preserve identifiers and filenames. Ask before translating existing documents or authoritative text.
+Use the first substantive user message's language for conversation, UI and reports unless explicitly overridden; keep it until changed. Default to English only when unclear, and ignore source language. Ask one short question at a time. Use active voice and concrete words. Write agent instructions and playbooks in English. Preserve identifiers and filenames. Ask before translating existing documents or authoritative text.
 
 ## Route
 

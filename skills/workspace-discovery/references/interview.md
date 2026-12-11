@@ -2,9 +2,9 @@
 
 The interview is a discovery activity, not a final confirmation form. Start with the user's account of how work actually happens. Do not infer the role from code-host membership or tracker assignments. Reuse answers already given in the session or existing verified knowledge. Do not require the user to type repository lists that can be retrieved after approval.
 
-## Question style (STE80)
+## Question style
 
-Write questions about 80% of the way to ASD-STE100, adapted to the selected output language. One question asks for one decision or fact. Prefer 15–25 words when useful, shorter if clear. Use active voice, consistent terminology, concrete actors, action verbs and named systems. Avoid compound questions, abstract jargon, leading wording, unnecessary background, repeated questions and generic questionnaires. Explain technical terms only when needed. Use natural phrasing in the user's language when clear; otherwise default to English. Keep actual identifiers intact. Localize choices and instructions too. Never demand a translation into English. This is a pragmatic structural style, not formal STE certification.
+Ask one short question at a time. Use active voice and concrete words. Use the user's language. Keep one decision or fact per question. Avoid compound, leading or repeated questions and unnecessary background. Explain technical terms only when needed. Keep identifiers intact; localize choices and instructions. Never require translation into English.
 
 Examples (English baseline; localize at runtime):
 - Which applications do you work with daily?

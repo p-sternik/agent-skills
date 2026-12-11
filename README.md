@@ -20,9 +20,15 @@ Install from the root of the project where you want the skill available. The [`s
 npx skills add p-sternik/agent-skills --skill workspace-discovery --agent opencode
 ```
 
-Then ask your agent:
+By default, use Lavish AXI for the visual interview when an approved local CLI is available:
 
 > Use workspace-discovery to map the applications and workflows I work with.
+
+If no approved Lavish CLI is available, start in text mode directly; no Lavish CLI is needed:
+
+> Use workspace-discovery in text mode to map the applications and workflows I work with.
+
+The skill will not download or run the Lavish `npx` runner unless you explicitly authorize it.
 
 The agent interviews you first, confirms the source scope, and proposes a knowledge base. It does not silently scan every accessible repository or apply a draft without approval.
 
