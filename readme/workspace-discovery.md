@@ -61,9 +61,9 @@ Every file and subdirectory is conditional. The agent creates a document only wh
 ### How the documents connect
 
 ```mermaid
+flowchart TD
 accTitle: Workspace knowledge navigation
 accDescr: The AGENTS entry point routes agents to relevant context, responsibilities, and the application catalog. Application pages link to applicable workflow, system, and standards guidance.
-flowchart TD
   entry["AGENTS.md<br/>Navigation and safe-use rules"]
   entry --> context["context.md<br/>Organization and domain"]
   entry --> duties["responsibilities.md<br/>Confirmed responsibilities"]

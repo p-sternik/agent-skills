@@ -52,9 +52,9 @@ See the [`skills` CLI documentation](https://github.com/vercel-labs/skills#readm
 ## How workspace discovery works
 
 ```mermaid
+flowchart TD
 accTitle: Workspace discovery workflow
 accDescr: Interactive build and update work requires review and approval. Audit only reports findings. Headless mode returns a proposal without applying it.
-flowchart TD
   request["Request"] --> mode{"Mode"}
   mode -->|"build or update"| interview["Interview and confirm scope"]
   interview --> sources["Inspect approved sources"]
