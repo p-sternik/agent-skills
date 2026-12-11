@@ -4,7 +4,7 @@ The interview is a discovery activity, not a final confirmation form. Start with
 
 ## Question style
 
-Ask one short question at a time. Use active voice and concrete words. Use the user's language. Keep one decision or fact per question. Avoid compound, leading or repeated questions and unnecessary background. Explain technical terms only when needed. Keep identifiers intact; localize choices and instructions. Never require translation into English.
+Ask one thing per question. Group only closely related questions. Use active voice and concrete words. Use the user's language. Avoid compound questions that combine unrelated topics, leading or repeated questions, and unnecessary background. Explain technical terms only when needed. Keep identifiers intact; localize choices and instructions. Never require translation into English.
 
 Examples (English baseline; localize at runtime):
 - Which applications do you work with daily?

@@ -16,13 +16,13 @@ Start with the user's account of their work. Verify only what changes the propos
 
 ## Interaction
 
-Use the first substantive user message's language for conversation, UI and reports unless explicitly overridden; keep it until changed. Default to English only when unclear, and ignore source language. Ask one short question at a time. Use active voice and concrete words. Write agent instructions and playbooks in English. Preserve identifiers and filenames. Ask before translating existing documents or authoritative text.
+Use the first substantive user message's language for conversation, UI and reports unless explicitly overridden; keep it until changed. Default to English only when unclear, and ignore source language. Ask one thing per question. Group only closely related questions. Use active voice and concrete words. Write agent instructions and playbooks in English. Preserve identifiers and filenames. Ask before translating existing documents or authoritative text.
 
 ## Route
 
 Read only the next applicable reference relative to this file. Reuse it for that stage, then return here. Track decisions, coverage, evidence and gaps.
 
-1. **Interactive:** start [Lavish AXI](references/visual.md) securely; reuse one artifact for scope, decisions and approval. Text requires user agreement. **Headless:** only on explicit request or unattended schedule; skip Lavish, use prior approvals, return a proposal and open questions without waiting.
+1. **Interactive:** If the user explicitly requests text mode, start in chat; do not launch Lavish or ask again for consent. Otherwise default to [Lavish AXI](references/visual.md), set it up securely and reuse one artifact for scope, decisions and approval. Switch to text only with the user's agreement. **Headless:** only on explicit request or unattended schedule; skip Lavish, use prior approvals, return a proposal and open questions without waiting.
 2. **Update or audit:** start with [maintenance](references/maintenance.md). Audit reports findings only.
 3. **Build or follow-up:** [interview](references/interview.md) first. Alternate questions with relevant checks; reuse settled answers.
    - Choose or change a source or tool: [access](references/sources.md).
