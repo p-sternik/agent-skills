@@ -1,6 +1,6 @@
 # User-led interview
 
-The interview is a discovery activity, not a final confirmation form. Start with the user's account of how work actually happens. Do not infer the role from GitLab membership or Jira assignments. Reuse answers already given in the session or existing verified knowledge. Do not require the user to type repository lists that can be retrieved after approval.
+The interview is a discovery activity, not a final confirmation form. Start with the user's account of how work actually happens. Do not infer the role from code-host membership or tracker assignments. Reuse answers already given in the session or existing verified knowledge. Do not require the user to type repository lists that can be retrieved after approval.
 
 ## Question style (STE80)
 
@@ -20,7 +20,7 @@ Prefer "Who approves deployment to PROD?" to a long question about the entire re
 
 1. Start with 1–3 questions about role, team scope, main applications and what the user wants the agent to support. Do not require answers to unrelated topics. Ask which sources may be inspected and which directories/groups/projects are in scope. Confirm approved tools and processing before private reads. Target, exclusions and scan budget require approval.
 2. Ask the user to describe their responsibilities and the usual flow of one real task. Ask for application names or categories, not an exhaustive technical inventory. Follow up only on relevant branches. Let the user correct or skip a noncritical question. If they prefer, ask for a short narrative and derive specific follow-ups.
-3. Use answers to select the next module: applications for app mapping, systems for navigation, workflows for a specific process. Gather only enough technical evidence for the current topic. Alternate questions with targeted verification instead of postponing all questions to the end.
+3. Start with one anchor per topic: an app name, local root, ticket or document link. Reuse known answers. Select sources and tools before reading, then map apps or trace the requested workflow. Let the user enter a missing link, restrict discovery to supplied material, or skip a source.
 4. Return to the user for decisions, corrections, undocumented exceptions and uncertain responsibilities. Show the evidence already collected so the user does not have to repeat it. A tool finding may remove a redundant question, but cannot settle personal scope or policy conflicts by itself.
 5. At each topic boundary summarize what was learned, ask for corrections when consequential, and choose the next relevant topic. Stop when enough information exists to support useful work; defer low-value gaps.
 

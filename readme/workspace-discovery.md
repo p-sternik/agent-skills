@@ -28,15 +28,17 @@ workspace-knowledge/
 │   └── <app-id>.md
 ├── workflows/
 │   ├── feature-development.md
+│   ├── implement-pr.md
 │   ├── bugfix.md
 │   ├── code-review.md
 │   ├── deployment.md
+│   ├── <app-id>/
+│   │   └── <task>-<variant>.md
 │   ├── incident.md
-│   └── release.md
+│   ├── release.md
+│   └── issue-triage.md
 ├── systems/
-│   ├── jira.md
-│   ├── confluence.md
-│   └── gitlab.md
+│   └── <system-id>.md
 └── standards/
     ├── development.md
     ├── security.md
@@ -45,17 +47,19 @@ workspace-knowledge/
 
 Every file and subdirectory is conditional. The agent creates a document only when it contains relevant verified knowledge or an operationally important gap that needs to be recorded. It must not create empty boilerplate or invent application names. Actual identifiers replace `<app-id>`.
 
+For a populated, deliberately fictional illustration of this layout, see the [example workspace knowledge base](../examples/workspace-knowledge/README.md). It demonstrates cross-links and uncertainty labels; it is not a real discovery result or approved company guidance.
+
 ### File guide
 
 | File or directory | What belongs there | When it is useful |
 | --- | --- | --- |
-| `AGENTS.md` | Short entry point: how to navigate the knowledge base, select relevant pages, follow source precedence, and verify current information. | When enough durable knowledge exists to help future agent sessions. Keep it a map, not a copy of every document. |
+| `AGENTS.md` | Short English entry point: how to navigate, route overlapping tasks in priority order, apply source precedence, and use one shared outcome status (`Completed`, `Blocked`, `Failed`, or `Handed off`). | When enough durable knowledge exists to help future agent sessions. Keep it a map, not a copy of every document. |
 | `context.md` | Confirmed organization and team scope, business domains, glossary, relevant systems, and collaboration boundaries. | When organizational context changes how work should be understood. |
 | `responsibilities.md` | Confirmed personal and team duties, recurring work, ownership, handoffs, approval authority, and escalation paths. | When the user has described their role or verified team responsibilities. |
-| `applications/index.md` | Application identifiers, purpose, confirmed ownership, repository and canonical documentation links, and verified dependencies. | When there are relevant applications to map. Link to each detail page. |
-| `applications/<app-id>.md` | One application's purpose, repositories, architecture, dependencies, environments, build/test references, workflow variants, constraints, and gaps. | For each relevant application with useful confirmed information. One application may span multiple repositories. |
-| `workflows/<workflow>.md` | Trigger, inputs, prerequisites, actors, steps, variants, checks, approvals, outputs, stop conditions, escalation, and sources. | Only for workflows the user performs or needs, such as feature development, bug fixes, code review, releases, deployments, or incidents. |
-| `systems/<system>.md` | System purpose, relevant identifiers, approved navigation and read-only access methods, limitations, and canonical links. Never credentials. | Only for systems relevant to the approved discovery scope, such as GitLab, Jira, or Confluence. |
+| `applications/index.md` | Application identifiers, purpose, confirmed ownership, and one link to each detail page. | When there are relevant applications to map. Keep repository IDs in the linked application page as their single source of truth. |
+| `applications/<app-id>.md` | One application's purpose, ownership, architecture, dependencies, environments, build/test references, workflow variants, constraints, and gaps. This is the canonical home for its repository IDs. | For each relevant application with useful confirmed information. One application may span multiple repositories. |
+| `workflows/**/*.md` | English agent playbook for a verified process: trigger, inputs, ordered steps, explicit success/failure branches, checks, approvals, outputs, stop conditions, escalation, and sources. Every step has an observable completion condition; blocked or failed gates stop dependent steps. The final report uses the status contract in `AGENTS.md`. | Create shared task playbooks once. Put a meaningful application-specific variant in `workflows/<app-id>/` only when its sequence or gates differ. State whether it replaces or supplements the shared playbook. Mark procedures with unverified operational details as readiness-only. |
+| `systems/<system-id>.md` | Optional shared guidance for verified navigation, queries, or access constraints reused across applications. | Do not create a page per provider just to repeat a template. Keep app-specific source links and limits on the application/workflow page. |
 | `standards/<topic>.md` | Applicable development, security, or testing policies; enforcement locations; exceptions; owners; and sources. Distinguish mandatory policy from recommendations. | Only when an authoritative standard or its enforcement has been verified. |
 
 ### How the documents connect
@@ -78,15 +82,17 @@ An agent should load only the pages relevant to its current task. The index and 
 
 ## What each document should say
 
-Substantive documents should:
+Use different language rules for interaction and durable knowledge:
 
-- Use the user's selected language. English is the default when the language is unclear.
-- Keep filenames and stable identifiers in English.
+- Questions, visual labels, status updates, and reports adapt to the user's language. English is the default when the language is unclear.
+- Agent-facing instructions are always in English, regardless of the interview language. This includes `AGENTS.md`, workflow playbooks, and procedural steps embedded in other documents.
+- Descriptive knowledge pages may use the selected language. Keep filenames and stable identifiers in English.
+- Give each identifier and policy one canonical home. Link to it instead of repeating it in an index, system page, or workflow.
 - Separate user-confirmed information from facts independently verified in a source.
 - Cite canonical sources near important or high-risk claims. Use paths and revisions for repository evidence, and URLs or stable IDs for external sources.
 - State when information was last verified. Do not refresh dates unless verification occurred.
 - Mark unknown, unverified, conflicting, or inaccessible information explicitly.
-- Preserve existing documents in their original language unless translation is approved.
+- Preserve existing documents and authoritative quotations in their original language unless translation is approved. Do not present a translation as the canonical policy text.
 - Exclude credentials, unnecessary personal data, raw conversation transcripts, customer data, and raw production logs.
 
 The detailed file contracts and update rules are in [`references/knowledge.md`](../skills/workspace-discovery/references/knowledge.md).
@@ -119,7 +125,7 @@ The detailed file contracts and update rules are in [`references/knowledge.md`](
 
 ## Requirements and safety
 
-- Confirm scope and approval before reading private repositories, Jira, Confluence, GitLab, or other private sources. Visibility is not authorization.
+- Confirm scope and approval before reading private repositories or connected source systems. Examples include code hosts, trackers and documentation platforms. Visibility is not authorization.
 - Use only approved models, tools, and data handling. Read sources; do not execute project code, deploy, change remote systems, commit, or push.
 - Do not download or execute package runners such as `npx` without separate explicit approval.
 - If the local `lavish-axi` command is missing, the upstream `npx -y lavish-axi` runner is an option. It may download and execute npm package code. Explain this and get approval for this session; approval to use visual interaction or access private data is not enough. Confirm organizational policy allows it.
@@ -129,11 +135,17 @@ The detailed file contracts and update rules are in [`references/knowledge.md`](
 
 ## Discovery coverage and limitations
 
-Within the approved scope, the skill can inspect local repository roots and available remote project metadata. It can correlate repositories using remote URLs or project IDs, then follow relevant links in repository docs, Jira, or Confluence when the required read-only tools are available.
+Start with an application name, folder, issue or document. No configuration file is required. Lavish shows proposed sources, read methods and limits for confirmation. After approval, the agent compares manifests, repository guidance and delivery metadata. Correct the suggested component groupings or supply a missing link rather than filling out a technology inventory.
+
+Choose sources by role. GitHub, GitLab, Bitbucket or a private forge may host code; Jira or repository issues may track work; Confluence, Obsidian or an export may supply context. Delivery may live elsewhere. A source can play several roles, and each application can use different instances.
+
+Access depends on the host's available, approved capabilities: local files, native integrations, MCP, existing CLIs, read-only APIs or supplied exports. If a connector is missing, the agent suggests an approved alternative or records a gap. Access denied ends that lookup.
+
+For example, compare [Planner](../examples/workspace-knowledge/applications/dispatch-planner.md) and [Reports](../examples/workspace-knowledge/applications/dispatch-reports.md). Small differences live on the application page. A different sequence gets a targeted link such as `workflows/dispatch-reports/deployment-staging.md`. Only the matching variant is loaded.
 
 A link identifies a candidate, not permission to expand scope. A repository does not necessarily equal one application. Cross-team dependencies remain references unless the user approves expanding the scope.
 
-There is no bundled repository scanner or guaranteed Jira, Confluence, or GitLab integration. Discovery depends on the agent's available tools. The report must disclose inaccessible sources, skipped areas, truncation, and uncertain mappings.
+The skill supplies discovery instructions, not bundled scanners or connectors. The report must disclose inaccessible sources, skipped areas, truncation, and uncertain mappings.
 
 ## Example requests
 
@@ -145,6 +157,8 @@ There is no bundled repository scanner or guaranteed Jira, Confluence, or GitLab
 ## Installation
 
 Install this skill for Claude Code, Codex, GitHub Copilot, OpenCode, or another supported agent using the [repository installation guide](../README.md#install-for-other-agents). The skill uses the Agent Skills format; Lavish AXI is a separate optional runtime tool for visual interaction.
+
+The [fictional workspace example](../examples/workspace-knowledge/README.md) shows task-specific playbooks, cross-links, and explicit unknowns.
 
 ## Skill files
 

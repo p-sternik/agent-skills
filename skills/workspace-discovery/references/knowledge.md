@@ -1,49 +1,18 @@
-# Knowledge generation
+# Stage workspace knowledge
 
-Keep filenames stable in English; localize contents to the session language. Preserve existing documents in their original language unless translation is approved. Represent the user as an attributed source (role, date, applicable scope), without raw transcript or unnecessary personal data. Mark user-confirmed versus system-verified facts.
+Use approved private scratch space; audit produces findings only. Create a page only for useful verified knowledge or a consequential gap. Preserve workspace conventions. Use relative Markdown links, stable English filenames and actual IDs. No configuration file or empty scaffolding.
 
-## Stage the generated or updated knowledge base
+## Put each fact in one place
 
-Build the proposed file set in approved scratch space; in audit mode compute findings and proposals without modifying the target. Use this target structure. Generate a file only if relevant verified knowledge exists or the missing information is operationally important enough to mark explicitly. Do not create fictitious application files or empty boilerplate. Use real application IDs instead of `<app-id>`.
+- `AGENTS.md`: English entry point. Route by intent and target. Include source precedence, governing policy, repository instructions, access limits and current verification. For playbooks include the [shared routing and outcome rules](workflows.md#routing-and-outcomes) once.
+- `applications/index.md`: ID, purpose, owner and detail link. In `applications/<app-id>.md` map component → repository/path → stack → implementation and tests → delivery by environment. Include architecture, dependencies, authoritative sources, constraints and relevant variants. Link shared repository mappings rather than copying IDs.
+- `workflows/`: use the [playbook rules](workflows.md) for confirmed procedures.
+- `context.md`: shared domain terms, organization, systems and collaboration boundaries. `responsibilities.md`: individual versus team duties, handoffs, approval authority and escalation.
+- Keep source links and limits beside the task or app. Extract `systems/<system-id>.md` only for verified navigation, queries or constraints shared across apps. Separate access boundaries. Keep tool inventories and grants out of durable knowledge.
+- `standards/<topic>.md`: mandatory policy versus recommendations, enforcement, exceptions, owner and conflicts.
 
-```text
-workspace-knowledge/
-├── AGENTS.md
-├── context.md
-├── responsibilities.md
-├── applications/
-│   ├── index.md
-│   └── <app-id>.md
-├── workflows/
-│   ├── feature-development.md
-│   ├── bugfix.md
-│   ├── code-review.md
-│   ├── deployment.md
-│   ├── incident.md
-│   └── release.md
-├── systems/
-│   ├── jira.md
-│   ├── confluence.md
-│   └── gitlab.md
-└── standards/
-    ├── development.md
-    ├── security.md
-    └── testing.md
-```
+## Evidence and updates
 
-### File content contracts
+State scope, sources and actual last verification date; label partial checks. Cite risky claims inline with credential-free links or paths and revisions. Distinguish verified facts from testimony (role, date, scope; no transcript or unnecessary personal data). Localize new descriptive content and headings; preserve original quotations.
 
-| File | Required content |
-| --- | --- |
-| `AGENTS.md` | Short entry point: knowledge map, context selection rules, source precedence, safety constraints, task routing and verification. Tell agents to load only relevant documents, follow repository-specific instructions under governing policies, verify current source data and stop on unsafe ambiguity. |
-| `context.md` | Organization/team scope, business domains, glossary, relevant systems, collaboration boundaries. |
-| `responsibilities.md` | Confirmed personal and team duties, recurring work, ownership, handoffs, approval authority and escalation. |
-| `applications/index.md` | Application ID, purpose, ownership, repository references, Jira/Confluence references and verified dependency links; link each detail page. |
-| `applications/<app-id>.md` | Purpose, ownership, repositories, source links, architecture, dependencies, environments, development/testing references, workflow variants, constraints and gaps. |
-| `workflows/*.md` | Trigger, inputs, prerequisites, ordered procedure, variants, outputs, verification, approvals, stop conditions, escalation and sources. |
-| `systems/*.md` | Purpose, scope, canonical identifiers, navigation and approved access methods, useful read-only queries where verified, limitations and sources. No credentials. |
-| `standards/*.md` | Applicable development, security and testing policies, automated enforcement locations, exceptions, owner/source and unresolved conflicts. Distinguish mandatory policy from recommendations. |
-
-Every substantive document should include localized headings for scope, relevant content, sources, and last verified (actual date; partial verification must be labeled). Add a localized unknowns section only when needed. Cite individual high-risk claims beside the claim. Use relative links between workspace documents and canonical source links without credentials. Use simple Markdown; no database, vector index, custom schema, or mandatory framework.
-
-For `update`: compare current evidence against existing files; change only affected sections, preserve verified manual knowledge, mark stale evidence, and do not delete content merely because a source is inaccessible. Present conflicts and proposed removals for review. Avoid replacing a known fact with a weaker inference. Repeated runs with unchanged inputs should not introduce unnecessary edits; do not update verification dates unless verification occurred.
+Update only changed sections. Preserve manual facts and stronger evidence. Flag stale or inaccessible sources, conflicts and proposed removals for review. Unchanged evidence needs no rewrite; refresh dates only after verification.

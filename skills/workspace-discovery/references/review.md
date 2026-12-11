@@ -6,11 +6,15 @@ Use localized visual summary with changed files, diff, evidence, unresolved ques
 
 - Check that application IDs are unique, mappings are consistent, and internal links resolve.
 - Check that discovered relevant applications have entries or explicit coverage gaps.
-- Check that workflow variants are linked to the correct applications and environments.
+- Check that each task resolves to the intended component, repository path, source instance and environment. Verify variant links and whether they replace or supplement shared steps.
 - Check that critical steps, approvals, owners, dependencies, and commands have evidence or explicit unknown markers.
+- Check that task routing has an explicit priority and distinguishes implementation, review, triage, release, and deployment intent.
+- Check that every workflow gate has an explicit failure branch, that dependent steps stop after a failed or blocked gate, and that final reports use the status contract in `AGENTS.md` with the defined distinctions between its four outcomes.
+- Check that each repository/application identifier has one canonical home; other pages link to it instead of copying it.
+- Check that incomplete operational procedures are marked readiness-only and identify the verified gate that blocks execution.
 - Check for contradictions, duplicate facts, stale metadata, unsupported assumptions, and accidentally included sensitive information.
 - Verify that `AGENTS.md` is concise and usable as a navigation entry point. Do not load all documents into an ordinary task context.
-- Run a read-only knowledge walkthrough: select a representative Jira issue or a hypothetical task, identify the application and authoritative sources, locate applicable workflows and checks, and report missing context. Never implement, deploy, publish or modify a remote system during the walkthrough.
+- Walk through relevant tasks read-only. Where variants exist, trace the same intent for two targets, then omit the target: expect distinct guidance and a clarification, respectively. Simulate a missing connector and a denied read; verify scoped fallback only for the former. Report gaps without executing the workflows.
 - If validation fails, correct safe staged documentation changes or report unresolved issues. Do not claim complete coverage if sources were unavailable or results were truncated.
 
 ## Final review and apply
@@ -22,7 +26,7 @@ Present staged changes and validation results in the visual review (or explicit 
 Return a concise report with:
 
 - Mode, approved scope, target path, and sources inspected.
-- Counts of applications, repositories, Jira projects, Confluence spaces and workflows discovered, scanned, skipped, or inaccessible (where applicable).
+- Counts of applications, repositories, tracker projects, documentation scopes and workflows discovered, scanned, skipped, or inaccessible (where applicable).
 - Files created or updated, or proposed changes in audit mode.
 - Verified operational findings and important application-specific differences.
 - Unresolved questions, conflicting evidence, and coverage limitations.
