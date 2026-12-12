@@ -1,107 +1,78 @@
 # Agent Skills
 
-A small, open collection of practical skills for AI agents, using the [Agent Skills format](https://agentskills.io/).
+[![CI status](https://github.com/p-sternik/agent-skills/actions/workflows/ci.yml/badge.svg?branch=main&event=push)](https://github.com/p-sternik/agent-skills/actions/workflows/ci.yml?query=branch%3Amain+event%3Apush)
+[![Latest release](https://img.shields.io/github/v/release/p-sternik/agent-skills?label=release)](https://github.com/p-sternik/agent-skills/releases/latest)
 
-## Available skills
+**Turn what your team knows into a Markdown guide your coding agent can use.**
 
-| Skill                                                      | What it does                                                                                          | Guide                                                                  |
-| ---------------------------------------------------------- | ----------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------- |
-| [workspace-discovery](skills/workspace-discovery/SKILL.md) | Builds, updates, or audits a workspace knowledge base from a user-led interview and approved sources. | [What it discovers and what it creates](readme/workspace-discovery.md) |
+[workspace-discovery](skills/workspace-discovery/SKILL.md) helps an agent learn which applications you work on, where the code lives, and how tasks are done. It starts with your goals, checks only approved sources, and lets you review the draft before it writes anything to your workspace.
 
-## Example output
-
-Browse a small [fictional workspace-knowledge sample](examples/workspace-knowledge/README.md). It demonstrates file relationships, evidence labels, and task playbooks; it is not real company data or operational guidance.
+[Quick start](#quick-start) · [See the output](#see-what-you-get) · [Full guide](readme/workspace-discovery.md)
 
 ## Quick start
 
-Install from the root of the project where you want the skill available. The [`skills` CLI](https://github.com/vercel-labs/skills) requires Node.js 22.20 or later.
+1. **Install in your project.** The [`skills` CLI](https://github.com/vercel-labs/skills) requires Node.js 22.20 or later. This example uses OpenCode:
 
-```bash
-npx skills add p-sternik/agent-skills --skill workspace-discovery --agent opencode
-```
+   ```bash
+   npx skills add p-sternik/agent-skills --skill workspace-discovery --agent opencode
+   ```
 
-By default, use Lavish AXI for the visual interview when an approved local CLI is available:
+2. **Ask your agent.**
 
-> Use workspace-discovery to map the applications and workflows I work with.
+   > Use workspace-discovery to map the applications and workflows I work with.
 
-If the CLI is missing, the agent offers setup choices before the interview. To skip visual setup entirely, request text mode:
+   Visual mode uses an approved local Lavish AXI CLI by default. To start in chat without Lavish, add **in text mode** to your request. If the CLI is missing, the agent asks how to proceed. It does not install or run the Lavish package without explicit permission.
 
-> Use workspace-discovery in text mode to map the applications and workflows I work with.
+3. **Choose sources and review the draft.** For a build or update, confirm what the agent may read, then review the proposed files. Only the exact revision you approve can be applied.
 
-The skill will not download or run the Lavish `npx` runner unless you explicitly authorize it.
+## See what you get
 
-The agent interviews you first, confirms the source scope, and proposes a knowledge base. It does not silently scan every accessible repository or apply a draft without approval.
+The default destination is `./workspace-knowledge`. A typical result is a short `AGENTS.md` that points to application pages and task playbooks. The skill creates only pages supported by evidence or needed to record an important gap. [Browse a fictional knowledge base](examples/workspace-knowledge/README.md).
 
-**Visual interview preview** (fictional workspace):
+![Lavish showing draft r1 for Dispatch Reports, a proposed Markdown file, and unselected approval options](readme/images/lavish-review.png)
 
-![Lavish Editor showing the Workspace Discovery interview: role, first application, and allowed source](readme/images/lavish-interview.png)
-
-[See the draft review screen](readme/workspace-discovery.md#draft-review-example).
-
-## Install for other agents
-
-Run the command for the agent you use:
-
-```bash
-npx skills add p-sternik/agent-skills --skill workspace-discovery --agent claude-code
-npx skills add p-sternik/agent-skills --skill workspace-discovery --agent codex
-npx skills add p-sternik/agent-skills --skill workspace-discovery --agent github-copilot
-npx skills add p-sternik/agent-skills --skill workspace-discovery --agent opencode
-```
-
-These are alternatives; run one command. For other supported agents, omit `--agent` to select interactively, or use `--agent '*'` to install to all agent integrations supported by the CLI.
-
-Installation is project-local by default. Run the command from the target project directory. Add `--global` to install for the selected agent across projects:
-
-```bash
-npx skills add p-sternik/agent-skills --skill workspace-discovery --agent opencode --global
-```
-
-List skills in this repository:
-
-```bash
-npx skills add p-sternik/agent-skills --list
-```
-
-See the [`skills` CLI documentation](https://github.com/vercel-labs/skills#readme) for current agent identifiers and options. The `template/` directory is a starting point for authors, not an installable skill.
+_English preview rendered with the skill’s current Lavish template and fictional data. [See the interview and scope screen](readme/workspace-discovery.md#discovery-flow)._
 
 ## How workspace discovery works
 
 ```mermaid
 flowchart TD
-accTitle: Workspace discovery workflow
-accDescr: Interactive build and update work requires review and approval. Audit only reports findings. Headless mode returns a proposal without applying it.
-  request["Request"] --> mode{"Mode"}
-  mode -->|"build or update"| interview["Interview and confirm scope"]
-  interview --> sources["Inspect approved sources"]
-  sources --> draft["Prepare a private Markdown draft"]
-  draft --> review["Review the exact revision"]
-  review -->|"approved"| apply["Apply approved files"]
-  review -->|"not approved"| unchanged["Leave target unchanged"]
-  mode -->|"audit"| audit["Inspect scope and report findings only"]
-  mode -->|"headless"| headless["Use previously approved scope"]
-  headless --> proposal["Return proposal and open questions"]
+accTitle: Interactive workspace discovery workflow
+accDescr: Build or update reads approved sources, stages a draft, and asks for approval of the exact revision. Changes return to draft review. Audit only reports findings.
+  request["Choose what you need"] -->|Build or update| scope["Agree what to inspect"]
+  scope --> sources["Check approved sources"]
+  sources --> draft["Prepare and validate draft"]
+  draft --> review{"Review exact revision"}
+  review -->|Request changes| draft
+  review -->|Approve| apply["Apply approved files"]
+  review -->|Decline or cancel| unchanged["Leave target unchanged"]
+  request -->|Audit| audit["Check approved scope and report findings"]
 ```
 
-Visual interaction through Lavish AXI is the default. The agent uses an approved CLI directly. If missing, choose a one-time global install, a temporary `npx` run, text mode, a custom executable path or cancellation. Installation and temporary execution each require explicit approval. See the [full workspace-discovery guide](readme/workspace-discovery.md) for details.
+**Visual and text** are two ways to interact with the skill. **Headless** runs use previous approvals only: audit returns findings, while build or update returns a proposal and open questions. Headless never applies changes. A **dry run** estimates scope and effort from what you provide, without reading private sources or writing files.
+
+## Install for other agents
+
+Pick one of these agent IDs: `claude-code`, `codex`, `github-copilot`, or `opencode`. Replace the final argument in the [Quick start](#quick-start), or omit `--agent` to choose interactively. To install for the selected agent across projects, add `--global`. To list skills without installing, run:
+
+```bash
+npx skills add p-sternik/agent-skills --list
+```
+
+See the [`skills` CLI documentation](https://github.com/vercel-labs/skills#readme) for other supported agents and options.
 
 ## Repository layout
 
-| Path              | Purpose                                                              |
-| ----------------- | -------------------------------------------------------------------- |
-| `skills/`         | Installable skills and their on-demand references.                   |
-| `examples/`       | Fictional sample output for documentation; not installed as a skill. |
-| `template/`       | Starter template for a future skill.                                 |
-| `readme/`         | User guides and authoring documentation.                             |
-| `AGENTS.md`       | Instructions for contributors and coding agents.                     |
-| `GLOSSARY.md`     | Repository terms, including workflow and agent playbook.             |
-| `CONTRIBUTING.md` | Contribution checklist and pull request guidance.                    |
+| Path                     | Purpose                                            |
+| ------------------------ | -------------------------------------------------- |
+| [`skills/`](skills/)     | Installable skills and their on-demand references. |
+| [`examples/`](examples/) | Fictional output; not installed as a skill.        |
+| [`readme/`](readme/)     | User guides and authoring documentation.           |
+| [`template/`](template/) | Authoring starter; not an installable skill.       |
 
 ## Contributing
 
-See [local checks and automated releases](CONTRIBUTING.md#local-checks) and the [changelog](CHANGELOG.md). Development dependencies are only needed by contributors.
-
-See [CONTRIBUTING.md](CONTRIBUTING.md) and the [skill authoring guide](readme/authoring.md). Repository documentation and skill instructions are written in English. Workspace Discovery adapts the conversation to the user's language and writes all generated documents in English.
+See the [local checks and release process](CONTRIBUTING.md), [authoring guide](readme/authoring.md), [glossary](GLOSSARY.md), and [changelog](CHANGELOG.md). The skill uses the [Agent Skills format](https://agentskills.io/). The conversation follows the user's language; generated documents are in English.
 
 ## License
 

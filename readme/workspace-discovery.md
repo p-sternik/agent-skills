@@ -78,7 +78,7 @@ accDescr: The AGENTS entry point routes agents to relevant context, responsibili
   app --> standard["standards/*.md<br/>Verified standards"]
 ```
 
-An agent should load only the pages relevant to its current task. The index and relative links provide navigation without requiring every document to be loaded at once.
+The map shows possible links, not required files. Which pages exist depends on the approved scope and available evidence. An agent should load only the pages relevant to its current task. The index and relative links provide navigation without requiring every document to be loaded at once.
 
 ## What each document should say
 
@@ -99,6 +99,10 @@ The detailed file contracts and update rules are in [`references/knowledge.md`](
 ## Discovery flow
 
 Before the interactive interview, the agent resolves the interface. In visual mode the terminal is for setup and recovery only. Profile selection, source choices and final approval share one Lavish window. The step counter shows the current step and planned total.
+
+![Lavish showing the scope and data-handling checkpoint before any source inspection](images/lavish-interview.png)
+
+_English scope checkpoint rendered with the current template and fictional data. No sources have been read._
 
 1. **Choose areas.** Start with your goal. Include, defer or skip application and repository mapping, source links, responsibilities and context, standards, deployment mappings and playbooks. The agent recommends a next step when it can explain why.
 2. **Agree scope.** Confirm the target directory, source systems, approved repositories or project groups, exclusions, tools, and data handling before accessing private sources.
@@ -128,9 +132,7 @@ Updates compare approved source revisions and component fingerprints to focus on
 
 ### Draft review example
 
-The example uses a fictional application. Lavish shows the proposed files and the draft revision before any workspace write. Choose whether to approve that revision or request changes, add the decision, and then select **Send to Agent**.
-
-![Lavish Editor showing draft r1, two proposed files, and unselected options to approve or request changes](images/lavish-review.png)
+Lavish shows the proposed files and the draft revision before any workspace write. Choose whether to approve that revision or request changes, queue your answer, then select **Send to Agent**. [See the English draft review preview in the README](../README.md#see-what-you-get).
 
 This screenshot illustrates the review flow in [Lavish Editor](https://github.com/kunchenguid/lavish-axi). The skill reuses a [local HTML template](../skills/workspace-discovery/assets/review.html) for scope, repository selection and draft review. The agent supplies only the current screen data. The optional Python 3 renderer uses the standard library. The template makes no external requests.
 
