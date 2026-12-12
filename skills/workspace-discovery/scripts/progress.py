@@ -11,6 +11,7 @@ from tempfile import NamedTemporaryFile
 
 
 TARGET = Path("discovery-progress.json")
+PREFERENCES = Path("discovery-preferences.json")
 STAGES = ("profile", "scope", "discovery", "selection", "analysis", "gaps", "review")
 
 
@@ -53,11 +54,29 @@ def validate(record):
     return record
 
 
-def load():
-    info = TARGET.lstat()
+def preferences(record):
+    if set(record) != {"version", "workspace", "expires", "settings"} or record["version"] != 1:
+        raise ValueError("Invalid preferences")
+    check_id(record["workspace"])
+    if date.fromisoformat(record["expires"]) <= date.today():
+        raise ValueError("Preferences expired")
+    settings = record["settings"]
+    if not isinstance(settings, dict) or not settings or settings.keys() - {"language", "detail", "profile"}:
+        raise ValueError("Invalid preference fields")
+    if "language" in settings and not re.fullmatch(r"[a-zA-Z]{2,3}(?:-[a-zA-Z0-9]{2,8})*", settings["language"]):
+        raise ValueError("Invalid language")
+    if "detail" in settings and settings["detail"] not in ("guided", "concise", "technical"):
+        raise ValueError("Invalid detail level")
+    if "profile" in settings and settings["profile"] not in ("quick", "standard", "advanced", "custom"):
+        raise ValueError("Invalid profile")
+    return record
+
+
+def load(path=TARGET, check=validate):
+    info = path.lstat()
     if not stat.S_ISREG(info.st_mode) or info.st_mode & 0o077:
         raise ValueError("Expected a private regular file")
-    return validate(json.loads(TARGET.read_text(encoding="utf-8")))
+    return check(json.loads(path.read_text(encoding="utf-8")))
 
 
 def compare(old, new):
@@ -78,7 +97,25 @@ def compare(old, new):
     return result
 
 
+def store(path, record):
+    with NamedTemporaryFile("w", dir=".", encoding="utf-8", delete=False) as output:
+        json.dump(record, output)
+    Path(output.name).replace(path)
+
+
 def main(command):
+    if command == "load-preferences":
+        print(json.dumps(load(PREFERENCES, preferences)))
+        return
+    if command == "save-preferences":
+        record = preferences(json.load(sys.stdin))
+        if os.path.lexists(PREFERENCES) and load(PREFERENCES, preferences)["workspace"] != record["workspace"]:
+            raise ValueError("Workspace mismatch")
+        store(PREFERENCES, record)
+        return
+    if command == "forget-preferences":
+        PREFERENCES.unlink()
+        return
     if command == "resume":
         print(json.dumps(load()))
         return
@@ -90,9 +127,7 @@ def main(command):
         return
     if os.path.lexists(TARGET):
         compare(load(), record)
-    with NamedTemporaryFile("w", dir=".", encoding="utf-8", delete=False) as output:
-        json.dump(record, output)
-    Path(output.name).replace(TARGET)
+    store(TARGET, record)
 
 
 if __name__ == "__main__":

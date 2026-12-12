@@ -1,52 +1,29 @@
 # User-led interview
 
-The interview is a discovery activity, not a final confirmation form. Start with the user's account of how work actually happens. Do not infer the role from code-host membership or tracker assignments. Reuse answers already given in the session or existing verified knowledge. Do not require the user to type repository lists that can be retrieved after approval.
-
 ## Profiles and budget
 
-When the goal leaves scope open, offer one profile choice with a reason for the best fit. Skip this screen for explicit scope. Profiles suggest documentation areas, never grant access.
+**Known goal:** go straight to missing scope decisions. For repository links only, confirm the root and handling, let the user select candidates, then review the links. Skip role, stack and deployment questions.
 
-| Profile | Suggested areas | When to recommend |
-| --- | --- | --- |
-| Quick | Application and repository inventory, source links only | Orientation or limited time |
-| Standard | Quick plus technology mapping, context, responsibilities and selected recurring tasks | Agent onboarding |
-| Advanced | Standard plus standards, deployment by environment, playbooks and dependency diagram | Cross-application delivery or operations |
-| Custom | User-selected subset of the above | Narrow changes or mixed goals |
+**Open goal:** offer the `profile` choice from the [question bank](../assets/questions.json) in Lavish or a numbered text list. Explain coverage in each option. Suggest Quick for orientation, Standard for daily onboarding, Advanced for delivery and dependencies, or Custom for mixed needs. Put the best fit first with a concrete reason. Leave choices unselected.
 
-Show the resulting areas for edits alongside source scope. Propose a total read budget, local depth, project count and issue sample before reads. Start with up to 200 reads, depth 4, 20 repositories and 10 issues or change requests per app/workflow; lower limits win. Count each directory listing, file read and remote response page, including scanner-reported reads, once against the session budget. Reserve enough for validation. Carry counters across batches and resumes. At a limit, report partial coverage; request a specific extension or stop that branch. Do not silently reset budgets.
+Let the user include, defer or skip areas. Confirm the [estimated reads](#plan-and-estimate), target, source boundaries, exclusions and tools before inspection. Start with one anchor per topic: an app, folder, issue or page. Accept supplied material alone. Do not ask for a list the agent can retrieve after approval.
 
-Track applicable milestones: profile, scope, discovery, selection, analysis, gaps, review. Omit irrelevant stages; combine related questions. Show current progress and allow back, pause and optional skips without skipping authorization or final review.
+Propose up to **200 reads**, depth **4**, **20 repositories** and **10 issues or change requests per app/workflow**. Lower limits win. Reserve validation reads. Carry spent reads across batches, Back and resume. At a limit report partial coverage; request a specific extension or stop that branch.
 
 ## Plan and estimate
 
-List the proposed target, selected areas, source boundaries, assumptions, exclusions, planned checks and likely file changes. Mark unknowns and distinguish an estimated file list from a verified diff. A dry run ends with this plan, open questions and the next decision; it never implies approval.
+Show target, areas, sources, exclusions, checks, likely file changes and assumptions. Distinguish an estimate from a verified diff. For dry runs finish with open questions and the next decision.
 
-Estimate unique directory listings + metadata and content files + remote result pages + validation reads. Count shared inputs once per pass. Show the arithmetic, remaining budget and whether the plan fits. Use ranges when selection is uncertain; if counts are missing, give a formula and the missing inputs instead of inventing prices, timings or totals. For example, one root with 12 direct checkouts and 12 origin configs costs 25 inventory reads. Two manifest reads per selected checkout add 0–24, excluding component enumeration and validation. If the plan exceeds the budget, recommend a narrower batch. Recalculate after selection or scope changes. Headless runs report the estimate and stay within existing limits.
+Count unique directory listings + files + remote response pages + validation reads. Count shared inputs once per pass; include scanner-reported reads once. Example: one root, 12 direct checkouts and 12 origin configs require 25 inventory reads. Show a range or formula when inputs are unknown. Compare with remaining budget, suggest a smaller batch if necessary and recalculate after scope changes. Headless runs report estimates within existing limits.
 
-At each completed batch show actual processed / selected counts, blocked items, reads used / approved and the next step. Use counts alone for unknown totals. Keep verification and progress distinct: an inaccessible item may be processed but is never verified. Carry forward cumulative reads when going back. On resume derive coverage from verified records or report it unknown.
+At batch boundaries show processed / selected, blocked, reads used / approved and next step. Do not count inaccessible items as verified. Report unknown totals or resumed coverage as unknown. Combine progress with the next decision or review.
 
-## Question style
+## Adapt the next question
 
-Ask one thing per question. Group only closely related questions. Use active voice and concrete words. Use the user's language. Avoid compound questions that combine unrelated topics, leading or repeated questions, and unnecessary background. Explain technical terms only when needed. Keep identifiers intact; localize choices and instructions. Never require translation into English.
+1. Check prior answers, current verified knowledge and the narrowest approved automatic check, in that order. Ask only if uncertainty affects access, an important claim or the deliverable. Never infer a user's responsibilities from membership or assignments. Audit asks only about material ambiguity.
+2. Adapt one [question pattern](../assets/questions.json) or create a focused question with a stable ID. Group only decisions at the same approval boundary. Populate choices from evidence. If none exist, request one useful anchor or offer to skip. Show the evidence behind any recommendation; omit it when options are tied. Never steer policy decisions.
+3. Translate the finished screen yourself, including help, recommendations, stage names, controls and accessible labels. Reuse translations until the language changes. Ask one concrete thing per question. Match the user's terminology: explain with an example for guided help, or show exact paths and versions for technical users. Adapt on request without an experience survey.
+4. Allow corrections, optional skips and “I don't know” for facts. Check approved evidence once, offer a scoped lookup if needed, then record any remaining gap and its effect. Never repeat the question or mistake uncertainty for permission. Required approvals must include a way to decline.
+5. After a change, recompute relevant stages, recommendations and cost. Drop irrelevant steps, reopen affected decisions and invalidate obsolete drafts. Preserve unrelated answers. Explain what changed. Stop interviewing when the selected work can proceed.
 
-Examples (English baseline; localize at runtime):
-- Which applications do you work with daily?
-- Which applications are you individually responsible for?
-- Who approves merge requests for this application?
-- What triggers deployment to TEST?
-- Where are the rollback instructions?
-- Does this process apply to every application?
-
-Prefer "Who approves deployment to PROD?" to a long question about the entire release governance model. If the user does not know, offer to check an approved source. Do not pressure the user to guess.
-
-## Adaptive sequence
-
-1. Start with 1–3 questions about role, team scope, main applications and what the user wants the agent to support. Do not require answers to unrelated topics. Ask which sources may be inspected and which directories/groups/projects are in scope. Confirm approved tools and processing before private reads. Target, exclusions and scan budget require approval.
-2. Confirm the areas to document. Ask about responsibilities or one real task only when relevant. Let the user correct or skip a noncritical question. If they prefer, derive follow-ups from a short narrative.
-3. Start with one anchor per topic: an app name, local root, ticket or document link. Reuse known answers. Select sources and tools before reading, then map apps or trace the requested workflow. Let the user enter a missing link, restrict discovery to supplied material, or skip a source.
-4. Return to the user for decisions, corrections, undocumented exceptions and uncertain responsibilities. Show the evidence already collected so the user does not have to repeat it. A tool finding may remove a redundant question, but cannot settle personal scope or policy conflicts by itself.
-5. Fold progress summaries into the next decision or final review. Pause only for consequential choices, missing approvals or blockers. Stop when enough information exists to support useful work; defer low-value gaps.
-
-Use a small working record: topic, question ID, answer, applicable app/environment, source type, date, verification state, next action. Keep raw conversation temporary. Save only durable operational facts and necessary decisions. Distinguish user-confirmed from independently verified. Do not store sensitive personal information.
-
-For update, ask what changed since the last run before searching sources. For headless, use previously approved knowledge and scope; list new questions without making up answers. For audit, ask only about material ambiguity and never apply changes.
+Track only relevant decisions, scope, source, date and verification status. Keep raw conversation temporary. Save durable operational facts and necessary decisions only; distinguish testimony from independently verified evidence.

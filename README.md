@@ -24,7 +24,7 @@ By default, use Lavish AXI for the visual interview when an approved local CLI i
 
 > Use workspace-discovery to map the applications and workflows I work with.
 
-If no approved Lavish CLI is available, start in text mode directly; no Lavish CLI is needed:
+If the CLI is missing, the agent offers setup choices before the interview. To skip visual setup entirely, request text mode:
 
 > Use workspace-discovery in text mode to map the applications and workflows I work with.
 
@@ -83,7 +83,7 @@ accDescr: Interactive build and update work requires review and approval. Audit 
   headless --> proposal["Return proposal and open questions"]
 ```
 
-Visual interaction through Lavish AXI is the default. If its local CLI is unavailable, the skill can offer the upstream `npx` runner only after explaining that it may download and execute npm code and obtaining explicit approval. Text mode also requires agreement. See the [full workspace-discovery guide](readme/workspace-discovery.md) for safety details and the proposed output structure.
+Visual interaction through Lavish AXI is the default. The agent uses an approved CLI directly. If missing, choose a one-time global install, a temporary `npx` run, text mode, a custom executable path or cancellation. Installation and temporary execution each require explicit approval. See the [full workspace-discovery guide](readme/workspace-discovery.md) for details.
 
 ## Repository layout
 

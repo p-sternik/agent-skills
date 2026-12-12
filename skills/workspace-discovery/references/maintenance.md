@@ -14,6 +14,16 @@ Audit: report broken references, inconsistent mappings, unsupported facts, outda
 
 Headless: do not open Lavish, wait for feedback, assume new scope, or apply any changes. Return an English draft with a localized summary and unanswered questions for later interactive review. For audit return findings only.
 
+## Optional preferences
+
+By default adapt within this session only. For interactive build/update, if the user wants recurring defaults, agree on the exact settings, opaque workspace ID, private directory outside the target and expiry before saving. Keep preferences separate from progress and scratch. From that directory run `python3 -I /path/to/skill/scripts/progress.py save-preferences` with JSON on stdin, for example:
+
+```json
+{"version":1,"workspace":"ws1","expires":"2027-01-01","settings":{"language":"pl","detail":"guided","profile":"standard"}}
+```
+
+Use the agreed date and only requested keys. `detail` is `guided`, `concise` or `technical`. Never store permissions, identity, answers, source selections or inferred experience. With permission, `load-preferences` returns unexpired settings from `discovery-preferences.json`. Check the workspace ID before using them. Current instructions and conversation language take precedence; a saved profile is only a suggestion. On error, mismatch or expiry ignore preferences and report the limitation. Use `forget-preferences` only for explicit removal in the confirmed directory or agreed expiry cleanup. Without Python keep preferences session-only.
+
 ## Pause and resume
 
 - **Back:** return to the requested prior choice, retaining unrelated submitted selections. Invalidate dependent choices, evidence outside the revised scope and all draft approvals. Issue a new checkpoint revision. **Skip:** mark an optional area skipped. Never treat navigation as an answer.

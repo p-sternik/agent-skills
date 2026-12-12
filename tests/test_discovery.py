@@ -107,6 +107,34 @@ class Discovery(unittest.TestCase):
         self.invoke("render_review.py", reject=True)
         self.assertEqual(target.read_bytes(), original)
 
+    def test_localization_and_question_boundaries(self):
+        source = self.root / "screen.json"
+        def render(data, reject=False):
+            source.write_text(json.dumps(data))
+            self.invoke("render_review.py", reject=reject)
+        question = dict(id="handoff", kind="text", label="Wer übernimmt?", allowUnknown=True)
+        screen = dict(lang="de", checkpoint="handoff", revision="r1", title="Übergabe",
+                      hint="Nur bestätigte Angaben", questions=[question],
+                      ui=dict(queue="Vormerken", send="Absenden", changed="Geändert", copy="Kopieren"))
+        render(screen, reject=True)
+        screen["ui"]["unknown"] = "Weiß ich nicht"
+        render(screen)
+        render(dict(screen, questions=[dict(question, label="When does another team take over?")]), reject=True)
+        render(dict(screen, questions=[dict(question, id=str(n)) for n in range(4)]), reject=True)
+        render(dict(screen, questions=[dict(question, id="access", kind="one",
+                                            options=[dict(id="yes", label="Ja")])]), reject=True)
+
+    def test_preferences_are_optional_and_separate(self):
+        preferences = dict(version=1, workspace="test", expires="2099-01-01",
+                           settings=dict(detail="guided", language="de-DE"))
+        self.invoke("progress.py", "save-preferences", record=preferences)
+        for invalid in [dict(settings={"approval": True}), dict(expires="2000-01-01"), dict(workspace="other")]:
+            self.invoke("progress.py", "save-preferences", record=dict(preferences, **invalid), reject=True)
+        self.assertEqual(self.invoke("progress.py", "load-preferences"), preferences)
+        self.assertFalse((self.root / "discovery-progress.json").exists())
+        self.invoke("progress.py", "forget-preferences")
+        self.invoke("progress.py", "load-preferences", reject=True)
+
 
 if __name__ == "__main__":
     unittest.main()

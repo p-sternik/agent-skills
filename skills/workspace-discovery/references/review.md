@@ -26,6 +26,8 @@ Present staged changes and validation results in the visual review (or explicit 
 
 ## Report results and handoff
 
+Summarize readiness by requested task and target in the review and final report. Use **Documented** when the guidance and required checks are verified, **Assessment only** when useful checks exist but execution gates are unresolved, and **Blocked** when essential evidence is missing. Cite the evidence or name the missing prerequisite and next action. These describe documentation readiness, not execution results or permission. Never turn scan percentages into readiness claims.
+
 Return a concise report with:
 
 - Mode, approved scope, target path, and sources inspected.

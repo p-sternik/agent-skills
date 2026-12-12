@@ -57,7 +57,8 @@
     copy: 'Copy these answers into the chat.', recommended: 'Recommended',
     select: 'Select recommended', search: 'Filter projects', selected: 'Selected',
     back: 'Back', skip: 'Skip', pause: 'Pause', reads: 'Reads used',
-    processed: 'Processed', blocked: 'Blocked', estimate: 'Estimated additional reads', ...screen.ui
+    processed: 'Processed', blocked: 'Blocked', estimate: 'Estimated additional reads', stage: 'Step',
+    unknown: "I don't know", preview: 'Draft preview', readiness: 'Workspace readiness', ...screen.ui
   };
   const get = selector => document.querySelector(selector);
   function add(parent, tag, text) {
@@ -71,6 +72,7 @@
   get('#step').textContent = `${screen.checkpoint} / ${screen.revision}`;
   get('.hint').textContent = screen.hint;
   if (screen.stages) {
+    add(get('section'), 'b', `${ui.stage} ${screen.completed + 1} / ${screen.stages.length} · ${screen.stages[screen.completed]}`);
     const bar = add(get('section'), 'progress');
     bar.max = screen.stages.length;
     bar.value = screen.completed;
@@ -112,14 +114,33 @@
     }
     add(panel, 'p', conflict.impact);
   }
-  if (screen.statusOnly) {
-    get('form').remove();
-    return;
+  if (screen.readiness?.length) {
+    add(get('section'), 'h2', ui.readiness);
+    const list = add(get('section'), 'div');
+    list.className = 'claims';
+    for (const item of screen.readiness) {
+      const card = add(list, 'div');
+      add(card, 'b', item.task);
+      add(card, 'small', item.status);
+      add(card, 'p', item.basis);
+    }
+  }
+  if (screen.preview?.length) {
+    add(get('section'), 'h2', ui.preview);
+    for (const item of screen.preview) {
+      const block = add(get('section'), 'details');
+      add(block, 'summary', item.file);
+      add(block, 'pre', item.body);
+    }
   }
   for (const item of screen.details || []) {
     const block = add(get('section'), 'details');
     add(block, 'summary', item.title);
     add(block, 'pre', item.body);
+  }
+  if (screen.statusOnly) {
+    get('form').remove();
+    return;
   }
   const form = get('form');
   const status = get('[role=status]');
@@ -133,10 +154,7 @@
     fallback.firstElementChild.value = '';
   }
   form.addEventListener('input', e => { if (e.target.type !== 'search') edited(); });
-  const read = screen.questions.map(q => {
-    const group = document.createElement('fieldset');
-    form.insertBefore(group, get('footer'));
-    add(group, 'legend', q.label);
+  function renderAnswer(group, q) {
     if (q.kind === 'text') {
       const box = add(group, 'textarea');
       box.setAttribute('aria-label', q.label);
@@ -161,7 +179,8 @@
       input.value = o.id;
       input.required = !multi;
       const text = add(label, 'span', o.label);
-      add(text, 'small', [o.id, o.evidence].filter(Boolean).join(' · '));
+      const description = [q.showIds || q.filter ? o.id : '', o.evidence].filter(Boolean).join(' · ');
+      if (description) add(text, 'small', description);
       if (o.reason) add(text, 'strong', `${ui.recommended}: ${o.reason}`);
       return input;
     });
@@ -193,6 +212,22 @@
       const ids = options.filter(input => input.checked).map(input => input.value);
       return multi ? ids : ids[0];
     };
+  }
+  const read = screen.questions.map(q => {
+    const group = document.createElement('fieldset');
+    form.insertBefore(group, get('footer'));
+    add(group, 'legend', q.label);
+    const answer = renderAnswer(group, q);
+    if (!q.allowUnknown) return answer;
+    const controls = group.querySelectorAll('input, textarea, button');
+    const label = add(group, 'label');
+    const unknown = add(label, 'input');
+    unknown.type = 'checkbox';
+    add(label, 'span', ui.unknown);
+    unknown.onchange = () => {
+      for (const control of controls) control.disabled = unknown.checked;
+    };
+    return () => unknown.checked ? null : answer();
   });
   if (screen.actions?.length) {
     const nav = add(get('footer'), 'nav');

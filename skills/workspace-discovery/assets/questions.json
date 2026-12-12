@@ -1,0 +1,67 @@
+{
+  "profile": {
+    "id": "profile", "kind": "one", "label": "What should this knowledge help you do?",
+    "options": [
+      {"id": "quick", "label": "Quick", "evidence": "Find applications, repositories and source links."},
+      {"id": "standard", "label": "Standard", "evidence": "Map applications, links, technologies, responsibilities and everyday workflows."},
+      {"id": "advanced", "label": "Advanced", "evidence": "Extend onboarding with dependencies, standards, deployments and playbooks."},
+      {"id": "custom", "label": "Custom", "evidence": "Choose individual areas for a specific goal."}
+    ]
+  },
+  "responsibility": {
+    "id": "responsibility", "kind": "text", "label": "Which parts of this work are yours?"
+  },
+  "handoff": {
+    "id": "handoff", "kind": "text", "label": "When does another team take over?"
+  },
+  "repositories": {
+    "id": "projects", "kind": "many", "filter": true, "label": "Which repositories should we inspect?", "options": []
+  },
+  "sources": {
+    "id": "sources", "kind": "many", "label": "Which sources should we use for this task?", "options": []
+  },
+  "missingLink": {
+    "id": "missingLink", "kind": "text", "label": "Is there a better source or link?"
+  },
+  "mapping": {
+    "id": "mapping", "kind": "one", "label": "How should we group these components?",
+    "options": [
+      {"id": "together", "label": "One application"},
+      {"id": "separate", "label": "Separate applications"},
+      {"id": "correct", "label": "Change the proposed grouping"},
+      {"id": "unknown", "label": "Leave unresolved"}
+    ]
+  },
+  "environments": {
+    "id": "environments", "kind": "many", "label": "Which environments should we document?", "options": []
+  },
+  "delivery": {
+    "id": "delivery", "kind": "one", "label": "How much deployment detail do you need?",
+    "options": [
+      {"id": "map", "label": "Map pipelines, artifacts and environments"},
+      {"id": "playbook", "label": "Also document the verified procedure"}
+    ]
+  },
+  "playbooks": {
+    "id": "playbooks", "kind": "many", "label": "Which recurring tasks need a playbook?", "options": []
+  },
+  "exception": {
+    "id": "exception", "kind": "text", "label": "When does this rule or process differ?"
+  },
+  "conflict": {
+    "id": "next", "kind": "one", "label": "How should we resolve this discrepancy?",
+    "options": [
+      {"id": "verify", "label": "Check another approved source"},
+      {"id": "ask", "label": "Identify the responsible owner"},
+      {"id": "defer", "label": "Leave unresolved for now"}
+    ]
+  },
+  "review": {
+    "id": "decision", "kind": "one", "label": "What should happen to this draft revision?",
+    "options": [
+      {"id": "approve", "label": "Apply the reviewed files"},
+      {"id": "revise", "label": "Request changes"},
+      {"id": "cancel", "label": "Cancel without applying"}
+    ]
+  }
+}

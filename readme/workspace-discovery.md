@@ -98,6 +98,8 @@ The detailed file contracts and update rules are in [`references/knowledge.md`](
 
 ## Discovery flow
 
+Before the interactive interview, the agent resolves the interface. In visual mode the terminal is for setup and recovery only. Profile selection, source choices and final approval share one Lavish window. The step counter shows the current step and planned total.
+
 1. **Choose areas.** Start with your goal. Include, defer or skip application and repository mapping, source links, responsibilities and context, standards, deployment mappings and playbooks. The agent recommends a next step when it can explain why.
 2. **Agree scope.** Confirm the target directory, source systems, approved repositories or project groups, exclusions, tools, and data handling before accessing private sources.
 3. **Select candidates.** The agent lists repositories from approved folders or project groups. Pick individual projects, accept a suggested set, add missing ones or skip all before content inspection. Review proposed repository, Jira, Confluence and other source links. For delivery, select environments and choose a mapping alone or a playbook with verified steps.
@@ -108,6 +110,8 @@ The detailed file contracts and update rules are in [`references/knowledge.md`](
 
 ### Profiles, progress and updates
 
+The agent selects and translates questions at runtime. The [question bank](../skills/workspace-discovery/assets/questions.json) supplies reusable English patterns rather than a fixed questionnaire. The agent fills candidate lists from approved evidence, skips settled topics and writes follow-ups for unusual cases. Asking only for repository links skips the general onboarding survey. Required access and write decisions still apply.
+
 Ask for a **dry run** to preview scope, likely files, estimated reads and gaps from supplied information only. It returns a chat plan without opening Lavish, reading private sources or writing files. For example, “Estimate workspace discovery for a folder with 12 direct checkouts and 12 origin configs.” Inventory alone takes 25 reads under those assumptions.
 
 Choose **Quick** for an inventory and links, **Standard** for onboarding, **Advanced** for delivery, dependencies and standards, or **Custom** for individual areas. Edit the proposed scope and limits before inspection. The default proposal is 200 reads, four directory levels, 20 repositories and up to 10 tracker items per application or workflow. The agent reports truncation and asks before expanding scope.
@@ -115,6 +119,10 @@ Choose **Quick** for an inventory and links, **Standard** for onboarding, **Adva
 Filter the current repository batch without losing selected projects. Lavish shows the stage, processed items, blocked items, cumulative read budget and remaining estimate at batch boundaries. Conflicting claims appear side by side, with sources and consequences. Critical gaps stop affected operations, blocking gaps need a decision, and optional gaps go to the summary.
 
 Back, pause and optional skip actions take effect after sending them to the agent. To resume across sessions, agree on a private directory and expiry for a minimal progress file outside the knowledge base. The agent reconfirms access and rebuilds the draft before approval.
+
+Each screen asks at most three related questions. For factual gaps, “I don't know” prompts an approved check or an explicit gap. Changing a decision updates the planned stages and invalidates dependent answers. Progress screens can show an English draft preview. The final summary distinguishes documented tasks, assessment-only guidance and blocked work.
+
+Ask for guided explanations, concise prompts or technical detail at any time. You can explicitly save language, detail level and suggested profile for later sessions in an expiring private preferences file, independently of session progress. Ask to forget those settings to remove them. Preferences never grant access.
 
 Updates compare approved source revisions and component fingerprints to focus on changes and stale evidence. The report includes scope differences, coverage and unresolved gaps. Request an English `discovery-report.md` export during an interactive build or update to include it in the reviewed proposal.
 
@@ -147,8 +155,7 @@ This screenshot illustrates the review flow in [Lavish Editor](https://github.co
 - Confirm scope and approval before reading private repositories or connected source systems. Examples include code hosts, trackers and documentation platforms. Visibility is not authorization.
 - Use only approved models, tools, and data handling. Read sources; do not execute project code, deploy, change remote systems, commit, or push.
 - Do not download or execute package runners such as `npx` without separate explicit approval.
-- If the local `lavish-axi` command is missing, the upstream `npx -y lavish-axi` runner is an option. It may download and execute npm package code. Explain this and get approval for this session; approval to use visual interaction or access private data is not enough. Confirm organizational policy allows it.
-- If the package runner is unavailable or not approved, ask whether to use an approved local CLI or switch to text. Never change modes silently.
+- If `lavish-axi` is missing from `PATH`, choose a one-time global installation (`npm install -g lavish-axi`, recommended for repeated use where permitted), a temporary run (`npx -y lavish-axi`), text mode, a custom executable path or cancellation. Both package options can download and execute code. Each requires explicit approval and must be allowed by organizational policy. An installation failure never authorizes `npx`.
 - Lavish AXI is a review interface, not a permission system or secure data boundary. Never publish or share company artifacts. Verify the approved loopback-only setup before rendering private content.
 - See the [visual protocol](../skills/workspace-discovery/references/visual.md) for CLI resolution, security controls, and the feedback loop.
 
@@ -178,7 +185,7 @@ The [local scanner](../skills/workspace-discovery/scripts/scan.py) uses Python 3
 
 Run `python3 -I skills/workspace-discovery/scripts/validate_knowledge.py examples/workspace-knowledge --budget 50` to check the fictional knowledge base. The validator reads non-hidden Markdown files up to 1 MiB, checks ordinary inline `.md` links, simple heading fragments, backtick-ID index rows and outcome names. It does not check external destinations, policy accuracy or procedure safety. See the [activation probes](../tests/activation.md) for positive and negative agent scenarios.
 
-From the repository root, run `python3 tests/test_discovery.py` for scanner and checkpoint fixtures. For the optional live integration test, make `lavish-axi` available on `PATH`, provide a locally resolvable `playwright-core` and Chromium (set `CHROMIUM` to its executable if necessary), then run `node tests/lavish.cjs`. This uses a temporary loopback session and synthetic data. Neither Playwright nor a test browser is required for ordinary text-mode discovery.
+From the repository root, run `python3 tests/test_discovery.py` for scanner, checkpoint, preferences, localization and validation fixtures. For the optional live integration test, make `lavish-axi` available on `PATH`, provide a locally resolvable `playwright-core` and Chromium (set `CHROMIUM` to its executable if necessary), then run `node tests/lavish.cjs`. The test drives a scripted onboarding session through Lavish, scans synthetic local projects, revises scope, previews a draft and checks the approved write in temporary storage. It does not evaluate an independent agent's judgment. Neither Playwright nor a test browser is required for ordinary text-mode discovery.
 
 ## Installation
 
