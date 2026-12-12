@@ -1,4 +1,4 @@
-# Agent Skills
+# ![Agent Skills](readme/images/agent-skills-terminal.svg)
 
 [![CI status](https://github.com/p-sternik/agent-skills/actions/workflows/ci.yml/badge.svg?branch=main&event=push)](https://github.com/p-sternik/agent-skills/actions/workflows/ci.yml?query=branch%3Amain+event%3Apush)
 [![Latest release](https://img.shields.io/github/v/release/p-sternik/agent-skills?label=release)](https://github.com/p-sternik/agent-skills/releases/latest)
