@@ -1,5 +1,7 @@
 ---
 name: template-skill
+metadata:
+  version: "TODO"
 description: "TODO: Describe what the skill does and when to use it."
 ---
 

@@ -61,4 +61,4 @@ Apply Matt Pocock's [writing-for-agents](https://github.com/mattpocock/skills/bl
 - Review every agent-facing document for clear triggers, observable completion conditions, duplicate rules, and no-op prose.
 - Do not treat structural correctness as proof of behavioral effectiveness.
 
-No automated validation pipeline is configured yet.
+Copy the current `VERSION` into `metadata.version` as a quoted string. Run `make validate` and the [contributor checks](../CONTRIBUTING.md#local-checks) before submitting.

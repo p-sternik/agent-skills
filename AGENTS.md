@@ -16,4 +16,4 @@ This repository stores skills in the Agent Skills format.
 - Do not store secrets or private data.
 - Do not claim tests or validation were performed unless they actually ran.
 
-No automated tests, validation pipeline, or publication process is configured yet.
+Use `make check` for repository checks and `make test-e2e` for onboarding changes. Follow [release and commit rules](CONTRIBUTING.md#releases). Keep version metadata synchronized with `VERSION`.

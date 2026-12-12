@@ -4,8 +4,8 @@ A small, open collection of practical skills for AI agents, using the [Agent Ski
 
 ## Available skills
 
-| Skill | What it does | Guide |
-| --- | --- | --- |
+| Skill                                                      | What it does                                                                                          | Guide                                                                  |
+| ---------------------------------------------------------- | ----------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------- |
 | [workspace-discovery](skills/workspace-discovery/SKILL.md) | Builds, updates, or audits a workspace knowledge base from a user-led interview and approved sources. | [What it discovers and what it creates](readme/workspace-discovery.md) |
 
 ## Example output
@@ -87,17 +87,19 @@ Visual interaction through Lavish AXI is the default. The agent uses an approved
 
 ## Repository layout
 
-| Path | Purpose |
-| --- | --- |
-| `skills/` | Installable skills and their on-demand references. |
-| `examples/` | Fictional sample output for documentation; not installed as a skill. |
-| `template/` | Starter template for a future skill. |
-| `readme/` | User guides and authoring documentation. |
-| `AGENTS.md` | Instructions for contributors and coding agents. |
-| `GLOSSARY.md` | Repository terms, including workflow and agent playbook. |
-| `CONTRIBUTING.md` | Contribution checklist and pull request guidance. |
+| Path              | Purpose                                                              |
+| ----------------- | -------------------------------------------------------------------- |
+| `skills/`         | Installable skills and their on-demand references.                   |
+| `examples/`       | Fictional sample output for documentation; not installed as a skill. |
+| `template/`       | Starter template for a future skill.                                 |
+| `readme/`         | User guides and authoring documentation.                             |
+| `AGENTS.md`       | Instructions for contributors and coding agents.                     |
+| `GLOSSARY.md`     | Repository terms, including workflow and agent playbook.             |
+| `CONTRIBUTING.md` | Contribution checklist and pull request guidance.                    |
 
 ## Contributing
+
+See [local checks and automated releases](CONTRIBUTING.md#local-checks) and the [changelog](CHANGELOG.md). Development dependencies are only needed by contributors.
 
 See [CONTRIBUTING.md](CONTRIBUTING.md) and the [skill authoring guide](readme/authoring.md). Repository documentation and skill instructions are written in English. Workspace Discovery adapts the conversation to the user's language and writes all generated documents in English.
 

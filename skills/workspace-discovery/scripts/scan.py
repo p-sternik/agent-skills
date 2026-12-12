@@ -5,18 +5,25 @@ import configparser
 import hashlib
 import json
 import os
-from pathlib import Path
 import re
 import stat
-
+from pathlib import Path
 
 MANIFESTS = {
-    "package.json": "JavaScript", "tsconfig.json": "TypeScript",
-    "pyproject.toml": "Python", "requirements.txt": "Python",
-    "go.mod": "Go", "Cargo.toml": "Rust", "pom.xml": "Maven",
-    "build.gradle": "Gradle", "build.gradle.kts": "Gradle",
-    "Gemfile": "Ruby", "composer.json": "PHP", "Dockerfile": "Docker",
-    "pnpm-workspace.yaml": "pnpm workspace", ".gitlab-ci.yml": "GitLab CI",
+    "package.json": "JavaScript",
+    "tsconfig.json": "TypeScript",
+    "pyproject.toml": "Python",
+    "requirements.txt": "Python",
+    "go.mod": "Go",
+    "Cargo.toml": "Rust",
+    "pom.xml": "Maven",
+    "build.gradle": "Gradle",
+    "build.gradle.kts": "Gradle",
+    "Gemfile": "Ruby",
+    "composer.json": "PHP",
+    "Dockerfile": "Docker",
+    "pnpm-workspace.yaml": "pnpm workspace",
+    ".gitlab-ci.yml": "GitLab CI",
 }
 SKIP = {".git", "node_modules", ".venv", "vendor", "__pycache__", "dist", "target"}
 
@@ -25,7 +32,9 @@ def identity(url):
     """Only emit conservative host/path identities, never raw config or credentials."""
     url = url.strip('"').split("?", 1)[0].split("#", 1)[0].rstrip("/")
     if "://" in url:
-        match = re.fullmatch(r"(?:https?|ssh|git)://(?:[^/@]+@)?([\w.-]+(?::[0-9]+)?)/([\w./-]+)", url)
+        match = re.fullmatch(
+            r"(?:https?|ssh|git)://(?:[^/@]+@)?([\w.-]+(?::[0-9]+)?)/([\w./-]+)", url
+        )
     else:
         match = re.fullmatch(r"(?:[\w.-]+@)?([\w.-]+):([\w./-]+)", url)
     if not match:
@@ -79,11 +88,15 @@ def scan(root, *, depth=4, limit=20, budget=200, exclude=(), selected=False):
                 if not selected and (marker.is_dir() or marker.is_file()):
                     remote = None
                     git = directory / ".git"
-                    if marker.is_dir() and not any(str(p.relative_to(root)) in excluded for p in (git, git / "config")):
+                    if marker.is_dir() and not any(
+                        str(p.relative_to(root)) in excluded for p in (git, git / "config")
+                    ):
                         if consume():
                             try:
                                 config = configparser.ConfigParser(interpolation=None, strict=False)
-                                config.read_string(read_small(directory / ".git/config", 65536).decode())
+                                config.read_string(
+                                    read_small(directory / ".git/config", 65536).decode()
+                                )
                                 remote = identity(config['remote "origin"']["url"])
                             except (OSError, ValueError, KeyError, configparser.Error):
                                 pass
@@ -108,7 +121,9 @@ def scan(root, *, depth=4, limit=20, budget=200, exclude=(), selected=False):
                         break
                     try:
                         digest = hashlib.sha256(read_small(path, 1024 * 1024)).hexdigest()
-                        result["items"].append({"path": key, "signal": MANIFESTS[name], "sha256": digest})
+                        result["items"].append(
+                            {"path": key, "signal": MANIFESTS[name], "sha256": digest}
+                        )
                     except (OSError, ValueError):
                         result["gaps"].append(key)
         except OSError:
@@ -123,5 +138,7 @@ if __name__ == "__main__":
     parser.add_argument("--limit", type=int, default=20)
     parser.add_argument("--budget", type=int, default=200)
     parser.add_argument("--exclude", action="append", default=[])
-    parser.add_argument("--selected", action="store_true", help="Inspect manifests instead of listing checkouts")
+    parser.add_argument(
+        "--selected", action="store_true", help="Inspect manifests instead of listing checkouts"
+    )
     print(json.dumps(scan(**vars(parser.parse_args()))))
