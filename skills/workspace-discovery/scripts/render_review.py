@@ -14,7 +14,11 @@ def require_text(value, key):
 
 def require_ids(items):
     ids = [item["id"] for item in items]
-    if not ids or not all(isinstance(i, str) and i.strip() for i in ids) or len(set(ids)) != len(ids):
+    if (
+        not ids
+        or not all(isinstance(i, str) and i.strip() for i in ids)
+        or len(set(ids)) != len(ids)
+    ):
         raise ValueError("Expected distinct nonempty IDs")
 
 
@@ -23,12 +27,18 @@ def apply_plan(screen):
     plan = screen["plan"]
     require_ids(plan)
     areas = set(screen["areas"])
-    stages = [step for step in plan if step.get("needed", True) and
-              (not step.get("forAreas") or areas.intersection(step["forAreas"]))]
+    stages = [
+        step
+        for step in plan
+        if step.get("needed", True)
+        and (not step.get("forAreas") or areas.intersection(step["forAreas"]))
+    ]
     ids = [step["id"] for step in stages]
     if screen["current"] not in ids:
         raise ValueError("Current stage is outside the active plan")
-    return dict(screen, stages=[step["label"] for step in stages], completed=ids.index(screen["current"]))
+    return dict(
+        screen, stages=[step["label"] for step in stages], completed=ids.index(screen["current"])
+    )
 
 
 def check_language(screen):
@@ -79,7 +89,9 @@ def check_language(screen):
                     # Single words can be identical across languages.
                     text = source.get(key, "")
                     if " " in text and option.get(key) == text:
-                        raise ValueError(f"Check translation of {question['id']}.{option['id']}.{key}")
+                        raise ValueError(
+                            f"Check translation of {question['id']}.{option['id']}.{key}"
+                        )
 
 
 def render(screen):
@@ -111,7 +123,11 @@ def render(screen):
     for question in screen.get("questions", []):
         require_text(question["label"], "question label")
         gate = question["id"] in {"handling", "access", "decision"}
-        if gate and (question.get("allowUnknown") or question["kind"] != "one" or "skip" in screen.get("actions", [])):
+        if gate and (
+            question.get("allowUnknown")
+            or question["kind"] != "one"
+            or "skip" in screen.get("actions", [])
+        ):
             raise ValueError("Approval requires an explicit single choice")
         if question["kind"] in ("one", "many"):
             require_ids(question["options"])

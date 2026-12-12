@@ -10,9 +10,9 @@
       "kind": "one",
       "label": "Which sources should we consider?",
       "options": [
-        {"id": "local", "label": "Local repositories"},
-        {"id": "connected", "label": "Repositories and connected systems"},
-        {"id": "supplied", "label": "Only material I provide"}
+        { "id": "local", "label": "Local repositories" },
+        { "id": "connected", "label": "Repositories and connected systems" },
+        { "id": "supplied", "label": "Only material I provide" }
       ]
     },
     {
@@ -20,12 +20,12 @@
       "kind": "many",
       "label": "What should we document?",
       "options": [
-        {"id": "apps", "label": "Applications and repositories"},
-        {"id": "links", "label": "Source links"},
-        {"id": "context", "label": "Context and responsibilities"},
-        {"id": "standards", "label": "Standards"},
-        {"id": "delivery", "label": "Deployments"},
-        {"id": "workflows", "label": "Playbooks"}
+        { "id": "apps", "label": "Applications and repositories" },
+        { "id": "links", "label": "Source links" },
+        { "id": "context", "label": "Context and responsibilities" },
+        { "id": "standards", "label": "Standards" },
+        { "id": "delivery", "label": "Deployments" },
+        { "id": "workflows", "label": "Playbooks" }
       ]
     },
     {
@@ -33,9 +33,9 @@
       "kind": "one",
       "label": "Does your organization allow the proposed processing and storage?",
       "options": [
-        {"id": "confirm", "label": "Confirm the proposed terms"},
-        {"id": "restrict", "label": "Change the limits or storage location"},
-        {"id": "decline", "label": "Do not access private sources"}
+        { "id": "confirm", "label": "Confirm the proposed terms" },
+        { "id": "restrict", "label": "Change the limits or storage location" },
+        { "id": "decline", "label": "Do not access private sources" }
       ]
     }
   ]

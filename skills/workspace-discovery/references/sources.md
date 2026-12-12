@@ -22,11 +22,11 @@ Group by application, source role, instance and stable object ID. Strip credenti
 
 Read only the relevant row. Examples are not an integration list.
 
-| Question | Scoped evidence |
-| --- | --- |
-| Where is the code? | GitHub, GitLab, Bitbucket, self-hosted forge or local checkout: instance, project, branch, revision and relevant PR/MR references. |
-| What was requested? | Jira, repository issues or another tracker: project, board, issue type, acceptance criteria, required fields and transitions. Sample active and completed work only to resolve a specific question. |
-| Where is the rule documented? | Confluence, wiki, Obsidian vault, Markdown or export: designated space/folder, page ID or relative path, owner and revision. Follow only scoped links. Treat personal notes as attributed context unless authority is established. |
-| How is it delivered or observed? | CI configuration, external delivery system, artifact registry, runbook or monitoring: match the component, artifact and environment. Verify each system independently of the code host. |
+| Question                         | Scoped evidence                                                                                                                                                                                                                    |
+| -------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Where is the code?               | GitHub, GitLab, Bitbucket, self-hosted forge or local checkout: instance, project, branch, revision and relevant PR/MR references.                                                                                                 |
+| What was requested?              | Jira, repository issues or another tracker: project, board, issue type, acceptance criteria, required fields and transitions. Sample active and completed work only to resolve a specific question.                                |
+| Where is the rule documented?    | Confluence, wiki, Obsidian vault, Markdown or export: designated space/folder, page ID or relative path, owner and revision. Follow only scoped links. Treat personal notes as attributed context unless authority is established. |
+| How is it delivered or observed? | CI configuration, external delivery system, artifact registry, runbook or monitoring: match the component, artifact and environment. Verify each system independently of the code host.                                            |
 
 Recheck tool availability and authorization each session. For durable source guidance use the [file placement rules](knowledge.md#put-each-fact-in-one-place) when staging.

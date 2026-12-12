@@ -1,10 +1,9 @@
 import json
-from pathlib import Path
 import subprocess
 import sys
-from tempfile import TemporaryDirectory
 import unittest
-
+from pathlib import Path
+from tempfile import TemporaryDirectory
 
 SCRIPTS = Path(__file__).resolve().parents[1] / "skills/workspace-discovery/scripts"
 
@@ -18,7 +17,10 @@ class Discovery(unittest.TestCase):
     def invoke(self, script, *args, record=None, reject=False):
         result = subprocess.run(
             [sys.executable, "-I", SCRIPTS / script, *args],
-            cwd=self.root, input=json.dumps(record), text=True, capture_output=True,
+            cwd=self.root,
+            input=json.dumps(record),
+            text=True,
+            capture_output=True,
         )
         self.assertEqual(result.returncode == 0, not reject, result.stderr)
         return json.loads(result.stdout) if result.stdout else None
@@ -35,10 +37,13 @@ class Discovery(unittest.TestCase):
         (self.root / "alias").symlink_to(self.root / "a", target_is_directory=True)
         (self.root / "a/package.json").write_text("hidden")
         data = self.invoke("scan.py", ".", "--exclude", "excluded")
-        self.assertEqual(data["items"], [
-            {"path": "a", "remote": "host/team/app"},
-            {"path": "b", "remote": "host/team/app", "same_remote_as": "a"},
-        ])
+        self.assertEqual(
+            data["items"],
+            [
+                {"path": "a", "remote": "host/team/app"},
+                {"path": "b", "remote": "host/team/app", "same_remote_as": "a"},
+            ],
+        )
         self.assertNotIn("hidden", json.dumps(data))
         limited = self.invoke("scan.py", ".", "--budget", "2")
         self.assertTrue(limited["limited"])
@@ -52,8 +57,12 @@ class Discovery(unittest.TestCase):
         ui = self.root / "app/ui/package.json"
         ui.write_text("{}")
         (self.root / "app/pyproject.toml").write_text("")
+
         def hashes():
-            return {i["path"]: i["sha256"] for i in self.invoke("scan.py", "app", "--selected")["items"]}
+            return {
+                i["path"]: i["sha256"] for i in self.invoke("scan.py", "app", "--selected")["items"]
+            }
+
         before = hashes()
         ui.write_text('{"name":"new"}')
         after = hashes()
@@ -61,16 +70,32 @@ class Discovery(unittest.TestCase):
         self.assertEqual([k for k in before if before[k] != after[k]], ["ui/package.json"])
 
     def test_resume_and_compare(self):
-        record = dict(version=1, workspace="test", mode="update", profile="standard",
-                      completed=["scope"], next="analysis", areas=["apps"], gaps=[],
-                      selections={"apps": ["a"]}, budget={"reads": 20, "used": 5},
-                      evidence={"a": "r1", "b": "r1"}, expires="2099-01-01")
+        record = dict(
+            version=1,
+            workspace="test",
+            mode="update",
+            profile="standard",
+            completed=["scope"],
+            next="analysis",
+            areas=["apps"],
+            gaps=[],
+            selections={"apps": ["a"]},
+            budget={"reads": 20, "used": 5},
+            evidence={"a": "r1", "b": "r1"},
+            expires="2099-01-01",
+        )
         self.invoke("progress.py", "save", record=record)
-        delta = self.invoke("progress.py", "compare", record=dict(record, evidence={"a": "r2", "b": "r1"}))
+        delta = self.invoke(
+            "progress.py", "compare", record=dict(record, evidence={"a": "r2", "b": "r1"})
+        )
         self.assertEqual(delta["evidence"]["changed"], ["a"])
         self.assertEqual(delta["evidence"]["unchanged"], ["b"])
-        for invalid in [dict(approved=True), dict(workspace="other"), dict(expires="2000-01-01"),
-                        dict(budget={"reads": 20, "used": 0})]:
+        for invalid in [
+            dict(approved=True),
+            dict(workspace="other"),
+            dict(expires="2000-01-01"),
+            dict(budget={"reads": 20, "used": 0}),
+        ]:
             self.invoke("progress.py", "save", record=dict(record, **invalid), reject=True)
         self.assertEqual(self.invoke("progress.py", "resume"), record)
 
@@ -82,8 +107,7 @@ class Discovery(unittest.TestCase):
         apps = self.root / "applications"
         apps.mkdir()
         (apps / "index.md").write_text(
-            "| `a` | [A](a.md#missing) |\n| `a` | [Wrong](b.md) |\n"
-            "```\n[Ignored](sample.md)\n```\n"
+            "| `a` | [A](a.md#missing) |\n| `a` | [Wrong](b.md) |\n```\n[Ignored](sample.md)\n```\n"
         )
         (apps / "a.md").write_text("# A\n[Outside](../../outside.md)")
         report = self.invoke("validate_knowledge.py", ".", "--budget", "10", reject=True)
@@ -95,8 +119,14 @@ class Discovery(unittest.TestCase):
         self.assertEqual(partial["reads"], 1)
 
     def test_invalid_progress_screen(self):
-        screen = dict(checkpoint="analysis", revision="r1", title="Analysis",
-                      hint="Batch 1", statusOnly=True, metrics={"processed": 1, "total": 2})
+        screen = dict(
+            checkpoint="analysis",
+            revision="r1",
+            title="Analysis",
+            hint="Batch 1",
+            statusOnly=True,
+            metrics={"processed": 1, "total": 2},
+        )
         source = self.root / "screen.json"
         source.write_text(json.dumps(screen))
         self.invoke("render_review.py")
@@ -109,27 +139,55 @@ class Discovery(unittest.TestCase):
 
     def test_localization_and_question_boundaries(self):
         source = self.root / "screen.json"
+
         def render(data, reject=False):
             source.write_text(json.dumps(data))
             self.invoke("render_review.py", reject=reject)
+
         question = dict(id="handoff", kind="text", label="Wer übernimmt?", allowUnknown=True)
-        screen = dict(lang="de", checkpoint="handoff", revision="r1", title="Übergabe",
-                      hint="Nur bestätigte Angaben", questions=[question],
-                      ui=dict(queue="Vormerken", send="Absenden", changed="Geändert", copy="Kopieren"))
+        screen = dict(
+            lang="de",
+            checkpoint="handoff",
+            revision="r1",
+            title="Übergabe",
+            hint="Nur bestätigte Angaben",
+            questions=[question],
+            ui=dict(queue="Vormerken", send="Absenden", changed="Geändert", copy="Kopieren"),
+        )
         render(screen, reject=True)
         screen["ui"]["unknown"] = "Weiß ich nicht"
         render(screen)
-        render(dict(screen, questions=[dict(question, label="When does another team take over?")]), reject=True)
+        render(
+            dict(screen, questions=[dict(question, label="When does another team take over?")]),
+            reject=True,
+        )
         render(dict(screen, questions=[dict(question, id=str(n)) for n in range(4)]), reject=True)
-        render(dict(screen, questions=[dict(question, id="access", kind="one",
-                                            options=[dict(id="yes", label="Ja")])]), reject=True)
+        render(
+            dict(
+                screen,
+                questions=[
+                    dict(question, id="access", kind="one", options=[dict(id="yes", label="Ja")])
+                ],
+            ),
+            reject=True,
+        )
 
     def test_preferences_are_optional_and_separate(self):
-        preferences = dict(version=1, workspace="test", expires="2099-01-01",
-                           settings=dict(detail="guided", language="de-DE"))
+        preferences = dict(
+            version=1,
+            workspace="test",
+            expires="2099-01-01",
+            settings=dict(detail="guided", language="de-DE"),
+        )
         self.invoke("progress.py", "save-preferences", record=preferences)
-        for invalid in [dict(settings={"approval": True}), dict(expires="2000-01-01"), dict(workspace="other")]:
-            self.invoke("progress.py", "save-preferences", record=dict(preferences, **invalid), reject=True)
+        for invalid in [
+            dict(settings={"approval": True}),
+            dict(expires="2000-01-01"),
+            dict(workspace="other"),
+        ]:
+            self.invoke(
+                "progress.py", "save-preferences", record=dict(preferences, **invalid), reject=True
+            )
         self.assertEqual(self.invoke("progress.py", "load-preferences"), preferences)
         self.assertFalse((self.root / "discovery-progress.json").exists())
         self.invoke("progress.py", "forget-preferences")

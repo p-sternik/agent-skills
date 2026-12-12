@@ -8,10 +8,10 @@ Select by user goal. Both applications handle dispatch plans; identify the compo
 
 ## Applications
 
-| ID | Purpose | Team | Detail |
-| --- | --- | --- | --- |
+| ID                 | Purpose                                          | Team                            | Detail                                  |
+| ------------------ | ------------------------------------------------ | ------------------------------- | --------------------------------------- |
 | `dispatch-planner` | Prepare daily delivery plans for dispatch staff. | Operations Platform (fictional) | [Dispatch Planner](dispatch-planner.md) |
-| `dispatch-reports` | Export daily plan totals for analysts. | Operations Platform (fictional) | [Dispatch Reports](dispatch-reports.md) |
+| `dispatch-reports` | Export daily plan totals for analysts.           | Operations Platform (fictional) | [Dispatch Reports](dispatch-reports.md) |
 
 ## Dependencies
 

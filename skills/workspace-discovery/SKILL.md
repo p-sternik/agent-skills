@@ -1,5 +1,7 @@
 ---
 name: workspace-discovery
+metadata:
+  version: "0.1.0"
 description: Plan, build, resume, update or audit a Markdown workspace knowledge base for agent onboarding. Use for workspace discovery, mapping repositories to applications and workflows, or estimating discovery reads. Not for implementing features, executing deployments or reviewing a single PR.
 ---
 
@@ -21,13 +23,13 @@ Start from the user's goal. Default to `build` in `./workspace-knowledge`. For a
 3. **Resolve gaps.** Reuse answers and verified evidence. [Ask only consequential questions](references/interview.md#adapt-the-next-question), at most three related questions per turn. Record out-of-scope dependencies as gaps or request an extension. Never infer or recommend consent.
 4. **Finish.** [Stage useful pages](references/knowledge.md) privately. [Validate and report](references/review.md) coverage, changes, gaps and next actions. Preserve manual work. Apply only the exact target, files and revision explicitly approved after review.
 
-| When needed | Use |
-| --- | --- |
-| Repositories, stacks or delivery targets | [Application mapping](references/applications.md) |
-| Recurring tasks and variants | [Playbooks](references/workflows.md) |
-| Missing or conflicting evidence | [Decision priorities](references/decisions.md) |
-| Back, pause, resume or checkpoint retention | [Session handling](references/maintenance.md#pause-and-resume) |
-| Save, load or forget user preferences | [Optional preferences](references/maintenance.md#optional-preferences) |
+| When needed                                 | Use                                                                    |
+| ------------------------------------------- | ---------------------------------------------------------------------- |
+| Repositories, stacks or delivery targets    | [Application mapping](references/applications.md)                      |
+| Recurring tasks and variants                | [Playbooks](references/workflows.md)                                   |
+| Missing or conflicting evidence             | [Decision priorities](references/decisions.md)                         |
+| Back, pause, resume or checkpoint retention | [Session handling](references/maintenance.md#pause-and-resume)         |
+| Save, load or forget user preferences       | [Optional preferences](references/maintenance.md#optional-preferences) |
 
 ## Rules throughout
 

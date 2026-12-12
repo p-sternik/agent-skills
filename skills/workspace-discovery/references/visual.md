@@ -6,13 +6,13 @@ Use one local review window and one agent-owned listener per run. Lavish collect
 
 Use an approved `lavish-axi` on `PATH` or a supplied approved executable directly. Never search package caches. If missing, ask one localized terminal question: **“Lavish AXI isn't on PATH. How would you like to continue?”** Offer available choices in order without preselection:
 
-| Choice | Explain beside the option |
-| --- | --- |
-| Install Lavish AXI | `npm install -g lavish-axi` downloads and runs npm code for future sessions. Recommend for recurring use if allowed. |
-| Run temporarily | `npx -y lavish-axi` may download and run npm code for this session without global installation. |
-| Text mode | Continue directly in chat. |
-| Use my installation | Provide an approved executable path. |
-| Cancel | Stop discovery. |
+| Choice              | Explain beside the option                                                                                            |
+| ------------------- | -------------------------------------------------------------------------------------------------------------------- |
+| Install Lavish AXI  | `npm install -g lavish-axi` downloads and runs npm code for future sessions. Recommend for recurring use if allowed. |
+| Run temporarily     | `npx -y lavish-axi` may download and run npm code for this session without global installation.                      |
+| Text mode           | Continue directly in chat.                                                                                           |
+| Use my installation | Provide an approved executable path.                                                                                 |
+| Cancel              | Stop discovery.                                                                                                      |
 
 Omit prohibited options. Require explicit authorization and confirmation of organization policy for the **specific** package action. Clarify only if needed. Dismissal grants nothing. Install once outside the project; verify `PATH` and help. For a supplied path verify that executable. For temporary use substitute the approved runner in the commands below. Never elevate privileges, edit shell configuration, install plugins or skills, or silently change methods.
 
@@ -52,16 +52,16 @@ Write `screen.json` in scratch, then run `python3 <skill-dir>/scripts/render_rev
 
 Use [adapted questions](interview.md#adapt-the-next-question) with stable IDs. Set `lang` and translate all applicable `ui` keys below. Keep **Send to Agent** recognizable. Leave built-in Lavish chrome untouched. Display English drafts and diffs verbatim.
 
-| Need | Screen fields | `ui` keys |
-| --- | --- | --- |
-| Form | Up to three `questions`: `one` (required), `many` (empty means none), `text` (`required` optional) | `queue`, `send`, `changed`, `copy` |
-| Candidates | `showIds` for visible IDs, `filter` for repository search, `reason` for justified suggestions. Selection persists across filters; recommendations add visible matches only. | `search`, `selected`, `recommended`, `select` |
-| Uncertain fact | `allowUnknown:true` returns `null`. Do not duplicate with an unknown option. | `unknown` |
-| Navigation | Offer applicable `actions`: `back`, `pause`, `skip`. Only `action:"answer"` carries answers. Never skip mandatory decisions. | Offered action names |
-| Progress | `stages` and `completed` from the first screen. For changing scope use `plan` below. | `stage` |
-| Batch | `metrics`: `processed`, `total`, `blocked` (subset of processed), cumulative `used`, `budget`, remaining `estimate`. Omit unknowns. | `processed`, `blocked`, `reads`, `estimate` |
-| Draft | `preview` entries with `file` and English `body`. Label partial work and refresh after changes. | `preview` |
-| Readiness | `readiness` entries with `task`, `status`, `basis` | `readiness` |
+| Need           | Screen fields                                                                                                                                                               | `ui` keys                                     |
+| -------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------- |
+| Form           | Up to three `questions`: `one` (required), `many` (empty means none), `text` (`required` optional)                                                                          | `queue`, `send`, `changed`, `copy`            |
+| Candidates     | `showIds` for visible IDs, `filter` for repository search, `reason` for justified suggestions. Selection persists across filters; recommendations add visible matches only. | `search`, `selected`, `recommended`, `select` |
+| Uncertain fact | `allowUnknown:true` returns `null`. Do not duplicate with an unknown option.                                                                                                | `unknown`                                     |
+| Navigation     | Offer applicable `actions`: `back`, `pause`, `skip`. Only `action:"answer"` carries answers. Never skip mandatory decisions.                                                | Offered action names                          |
+| Progress       | `stages` and `completed` from the first screen. For changing scope use `plan` below.                                                                                        | `stage`                                       |
+| Batch          | `metrics`: `processed`, `total`, `blocked` (subset of processed), cumulative `used`, `budget`, remaining `estimate`. Omit unknowns.                                         | `processed`, `blocked`, `reads`, `estimate`   |
+| Draft          | `preview` entries with `file` and English `body`. Label partial work and refresh after changes.                                                                             | `preview`                                     |
+| Readiness      | `readiness` entries with `task`, `status`, `basis`                                                                                                                          | `readiness`                                   |
 
 For dynamic progress supply `areas`, `current` stage ID and ordered `plan` entries (`id`, `label`). Include applicable completed steps. Optional `forAreas` matches any selected area; `needed:false` removes a step. Recompute after changes. On Back move `current` and issue a new revision. Never condition required approvals on an area. During extended work use `statusOnly:true` without questions, actions or polling. Never overwrite an unanswered form.
 

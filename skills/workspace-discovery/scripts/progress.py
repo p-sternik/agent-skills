@@ -2,13 +2,12 @@
 
 import json
 import os
-from datetime import date
-from pathlib import Path
 import re
 import stat
 import sys
+from datetime import date
+from pathlib import Path
 from tempfile import NamedTemporaryFile
-
 
 TARGET = Path("discovery-progress.json")
 PREFERENCES = Path("discovery-preferences.json")
@@ -21,23 +20,47 @@ def check_id(value):
 
 
 def validate(record):
-    fields = {"version", "workspace", "mode", "completed", "next", "profile", "areas",
-              "selections", "budget", "evidence", "gaps", "expires"}
+    fields = {
+        "version",
+        "workspace",
+        "mode",
+        "completed",
+        "next",
+        "profile",
+        "areas",
+        "selections",
+        "budget",
+        "evidence",
+        "gaps",
+        "expires",
+    }
     if set(record) != fields or record["version"] != 1:
         raise ValueError("Unsupported progress format")
     check_id(record["workspace"])
-    if record["mode"] not in ("build", "update") or record["profile"] not in ("quick", "standard", "advanced", "custom"):
+    if record["mode"] not in ("build", "update") or record["profile"] not in (
+        "quick",
+        "standard",
+        "advanced",
+        "custom",
+    ):
         raise ValueError("Invalid mode or profile")
     if date.fromisoformat(record["expires"]) <= date.today():
         raise ValueError("Progress expired")
     completed = record["completed"]
-    prior = STAGES[:STAGES.index(record["next"])]
+    prior = STAGES[: STAGES.index(record["next"])]
     if completed != [stage for stage in prior if stage in completed]:
         raise ValueError("Invalid checkpoint order")
     budget = record["budget"]
-    if not isinstance(budget, dict) or not {"reads", "used"} <= budget.keys() or budget.keys() - {"reads", "used", "depth", "projects", "issues"}:
+    if (
+        not isinstance(budget, dict)
+        or not {"reads", "used"} <= budget.keys()
+        or budget.keys() - {"reads", "used", "depth", "projects", "issues"}
+    ):
         raise ValueError("Invalid budget")
-    if any(type(n) is not int or n < 0 for n in budget.values()) or budget["used"] > budget["reads"]:
+    if (
+        any(type(n) is not int or n < 0 for n in budget.values())
+        or budget["used"] > budget["reads"]
+    ):
         raise ValueError("Invalid counters")
     if not isinstance(record["selections"], dict) or not isinstance(record["evidence"], dict):
         raise ValueError("Expected keyed selections and evidence")
@@ -61,13 +84,24 @@ def preferences(record):
     if date.fromisoformat(record["expires"]) <= date.today():
         raise ValueError("Preferences expired")
     settings = record["settings"]
-    if not isinstance(settings, dict) or not settings or settings.keys() - {"language", "detail", "profile"}:
+    if (
+        not isinstance(settings, dict)
+        or not settings
+        or settings.keys() - {"language", "detail", "profile"}
+    ):
         raise ValueError("Invalid preference fields")
-    if "language" in settings and not re.fullmatch(r"[a-zA-Z]{2,3}(?:-[a-zA-Z0-9]{2,8})*", settings["language"]):
+    if "language" in settings and not re.fullmatch(
+        r"[a-zA-Z]{2,3}(?:-[a-zA-Z0-9]{2,8})*", settings["language"]
+    ):
         raise ValueError("Invalid language")
     if "detail" in settings and settings["detail"] not in ("guided", "concise", "technical"):
         raise ValueError("Invalid detail level")
-    if "profile" in settings and settings["profile"] not in ("quick", "standard", "advanced", "custom"):
+    if "profile" in settings and settings["profile"] not in (
+        "quick",
+        "standard",
+        "advanced",
+        "custom",
+    ):
         raise ValueError("Invalid profile")
     return record
 
@@ -109,7 +143,10 @@ def main(command):
         return
     if command == "save-preferences":
         record = preferences(json.load(sys.stdin))
-        if os.path.lexists(PREFERENCES) and load(PREFERENCES, preferences)["workspace"] != record["workspace"]:
+        if (
+            os.path.lexists(PREFERENCES)
+            and load(PREFERENCES, preferences)["workspace"] != record["workspace"]
+        ):
             raise ValueError("Workspace mismatch")
         store(PREFERENCES, record)
         return

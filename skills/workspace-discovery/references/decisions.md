@@ -6,11 +6,11 @@ The user decides scope, preferred documentation and corrections to their account
 
 Rank each gap by impact before asking questions. Show the affected target, consequence and next check or owner. Preserve the evidence status separately.
 
-| Priority | Condition | Action |
-| --- | --- | --- |
-| Critical | Access, safety or production authority is unclear | Stop the affected operation. Require authorized evidence; never vote on permission. |
+| Priority | Condition                                                       | Action                                                                               |
+| -------- | --------------------------------------------------------------- | ------------------------------------------------------------------------------------ |
+| Critical | Access, safety or production authority is unclear               | Stop the affected operation. Require authorized evidence; never vote on permission.  |
 | Blocking | A selected deliverable depends on missing or incompatible facts | Ask one focused question or offer a narrower deliverable. Continue independent work. |
-| Optional | The answer only improves context | Record for later in the summary without a new interruption. |
+| Optional | The answer only improves context                                | Record for later in the summary without a new interruption.                          |
 
 For conflicting sources, compare the claims for the same component, environment and time side by side in Lavish or as a text table. Include source IDs, dates, authority and impact. Pair the comparison with a decision about next steps (check a source, refer to owner, defer where safe). Do not ask the user to select policy by preference. Recheck corrections before resolving a conflict; headless reports unresolved items in priority order.
 

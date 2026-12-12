@@ -2,11 +2,10 @@
 
 import argparse
 import json
-from pathlib import Path
 import posixpath
 import re
 import sys
-
+from pathlib import Path
 
 LINK = re.compile(r"\[[^\]]*\]\(<?([^>\s)]*)>?(?:\s+\"[^\"]*\")?\)")
 ROW = re.compile(r"^\|\s*`([^`]+)`\s*\|")
@@ -53,7 +52,9 @@ def validate(root, budget):
             elif path.is_dir():
                 if not consume():
                     return report
-                pending.extend(sorted((p for p in path.iterdir() if not p.name.startswith(".")), reverse=True))
+                pending.extend(
+                    sorted((p for p in path.iterdir() if not p.name.startswith(".")), reverse=True)
+                )
             elif path.suffix.lower() == ".md":
                 if not consume():
                     return report
@@ -93,7 +94,11 @@ def validate(root, budget):
                 raw = raw.partition("?")[0].replace("%20", " ")
                 if raw and not raw.lower().endswith(".md"):
                     continue
-                target = posixpath.normpath(posixpath.join(posixpath.dirname(name), raw)) if raw else name
+                target = (
+                    posixpath.normpath(posixpath.join(posixpath.dirname(name), raw))
+                    if raw
+                    else name
+                )
                 targets.append(target)
                 report["links"] += 1
                 if target not in pages:

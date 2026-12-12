@@ -16,3 +16,5 @@ __pycache__/
 
 # Node dependencies
 node_modules/
+.ruff_cache/
+.tools/

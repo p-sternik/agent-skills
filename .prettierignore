@@ -1,0 +1,4 @@
+.venv
+.tools
+.ruff_cache
+package-lock.json

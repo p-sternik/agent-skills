@@ -14,9 +14,9 @@ Fable Freight is a fictional parcel-delivery company. Its Operations Platform te
 
 ## Glossary
 
-| Term | Meaning in this fictional scenario |
-| --- | --- |
-| Dispatch plan | A proposed assignment of deliveries to drivers. |
+| Term               | Meaning in this fictional scenario                                                                               |
+| ------------------ | ---------------------------------------------------------------------------------------------------------------- |
+| Dispatch plan      | A proposed assignment of deliveries to drivers.                                                                  |
 | Route optimization | A separate capability that may provide route suggestions; its ownership and contract are unknown in this sample. |
 
 ## Sources
