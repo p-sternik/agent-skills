@@ -8,9 +8,9 @@
   <circle cx="697" cy="61" r="4" fill="#c28f75"/>
   <circle cx="714" cy="61" r="4" fill="#d1b478"/>
   <circle cx="731" cy="61" r="4" fill="#81c4a0"/>
-  <text x="700" y="112" fill="#f2faf4" font-family="DejaVu Sans Mono, monospace" font-size="17" font-weight="500">agent-skills/</text>
-  <path d="M705 125v45h20m-20-29h20m18 29v28h22" fill="none" stroke="#83b09d" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-  <text x="737" y="147" fill="#bfd0c5" font-family="DejaVu Sans Mono, monospace" font-size="15" font-weight="500">README.md</text>
-  <text x="737" y="176" fill="#b7eccf" font-family="DejaVu Sans Mono, monospace" font-size="15" font-weight="500">skills/</text>
-  <text x="776" y="203" fill="#f2faf4" font-family="DejaVu Sans Mono, monospace" font-size="15" font-weight="500">… / SKILL.md</text>
+  <text x="700" y="116" fill="#f2faf4" font-family="DejaVu Sans Mono, monospace" font-size="17" font-weight="500">agent-skills/</text>
+  <path d="M706 125 V166 H724 M706 138 H724 M742 181 V194 H760" fill="none" stroke="#83b09d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="736" y="144" fill="#bfd0c5" font-family="DejaVu Sans Mono, monospace" font-size="15" font-weight="500">README.md</text>
+  <text x="736" y="172" fill="#b7eccf" font-family="DejaVu Sans Mono, monospace" font-size="15" font-weight="500">skills/</text>
+  <text x="772" y="200" fill="#f2faf4" font-family="DejaVu Sans Mono, monospace" font-size="15" font-weight="500">…/SKILL.md</text>
 </svg>
