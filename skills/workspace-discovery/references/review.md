@@ -4,8 +4,11 @@ Use localized visual summary with changed files, diff, evidence, unresolved ques
 
 ## Validate the generated knowledge
 
+For a complete, approved Markdown tree, run `python3 -I /path/to/skill/scripts/validate_knowledge.py /approved/tree --budget 50` with the actual remaining read allowance. The [local validator](../scripts/validate_knowledge.py) checks inline Markdown links and simple heading anchors, application index rows and shared playbook outcomes. Count reported reads. Exit 1 means findings, 2 means incomplete validation. Fix or disclose findings before review. If the draft contains only a partial diff, the tree includes unrelated files, access is limited or Python is unavailable, check only the authorized pages and their links manually. Never expand scope for validation.
+
 - Check that application IDs are unique, mappings are consistent, and internal links resolve.
-- Check that discovered relevant applications have entries or explicit coverage gaps.
+- Compare the draft with selected areas, projects, links, environments and tasks. Account for each selection or report a gap. Exclude skipped items from new content. Check external links against approved evidence without probing unapproved destinations.
+- Check that all newly authored document text is English, including descriptive headings and gap notes. Preserve identifiers and quotations.
 - Check that each task resolves to the intended component, repository path, source instance and environment. Verify variant links and whether they replace or supplement shared steps.
 - Check that critical steps, approvals, owners, dependencies, and commands have evidence or explicit unknown markers.
 - Check that task routing has an explicit priority and distinguishes implementation, review, triage, release, and deployment intent.
@@ -29,7 +32,9 @@ Return a concise report with:
 - Counts of applications, repositories, tracker projects, documentation scopes and workflows discovered, scanned, skipped, or inaccessible (where applicable).
 - Files created or updated, or proposed changes in audit mode.
 - Verified operational findings and important application-specific differences.
-- Unresolved questions, conflicting evidence, and coverage limitations.
+- Unresolved questions, conflicting evidence and coverage limitations, in [gap priority order](decisions.md#resolve-evidence-and-knowledge-gaps).
 - Validation results and recommended next actions, ordered by operational impact.
+
+Summarize coverage per selected area: verified / selected, partial, blocked and skipped, with budget consumed and remaining. Distinguish an unknown denominator from zero. For updates show the previous → proposed scope and evidence changes. Offer an optional English Markdown export of the sanitized summary as `discovery-report.md`. Include it in the reviewed file set only on request in interactive build/update. Audit and headless return report text only; never export automatically.
 
 Show the final local diff when available and distinguish staged, approved/applied, cancelled and audit-only results. Report which stages and decisions were completed, skipped or blocked and whether scratch cleanup succeeded. Ask the user to review before committing, pushing, or promoting this knowledge as an approved policy. Do not perform those actions automatically.

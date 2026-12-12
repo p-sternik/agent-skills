@@ -1,6 +1,8 @@
 # Capture one workflow
 
-Ask for a real task: trigger, actors, steps, exceptions, checks and handoff. Separate personal duties from team authority. Compare with canonical instructions, scoped tracker history, PRs, CI and runbooks. History never grants permission. Document procedures without executing them.
+Derive candidate tasks from the user's goal and approved runbooks, CI, tracker history and PRs. Offer relevant playbooks by task and target, with evidence and missing gates. Reuse named choices; let the user add a task or skip the rest.
+
+For each selected task, draft the sequence from available evidence first. Ask only about missing triggers, actors, exceptions, checks or handoffs that matter. If evidence is sparse, ask for one real example. Separate personal duties from team authority. Verify against canonical instructions and configuration. History never grants permission. Document procedures without executing them.
 
 - **Delivery:** distinguish build, publication, release, deployment and promotion. Verify actual jobs, triggers, dependencies, artifacts, protections, approvals, health checks and rollback per environment.
 - **Incidents:** verify diagnostic sources, severity rules, ownership, escalation and recovery. Never infer emergency access.

@@ -85,8 +85,7 @@ An agent should load only the pages relevant to its current task. The index and 
 Use different language rules for interaction and durable knowledge:
 
 - Questions, visual labels, status updates, and reports adapt to the user's language. English is the default when the language is unclear.
-- Agent-facing instructions are always in English, regardless of the interview language. This includes `AGENTS.md`, workflow playbooks, and procedural steps embedded in other documents.
-- Descriptive knowledge pages may use the selected language. Keep filenames and stable identifiers in English.
+- All generated documents, including descriptive pages, headings, playbooks, saved reports and new sections, are in English regardless of the interview language. Preserve technical identifiers and filenames.
 - Give each identifier and policy one canonical home. Link to it instead of repeating it in an index, system page, or workflow.
 - Separate user-confirmed information from facts independently verified in a source.
 - Cite canonical sources near important or high-risk claims. Use paths and revisions for repository evidence, and URLs or stable IDs for external sources.
@@ -99,13 +98,25 @@ The detailed file contracts and update rules are in [`references/knowledge.md`](
 
 ## Discovery flow
 
-1. **Interview.** Ask about the user's role, applications, responsibilities, one real workflow, and the goal for the knowledge base. Reuse answers already given.
+1. **Choose areas.** Start with your goal. Include, defer or skip application and repository mapping, source links, responsibilities and context, standards, deployment mappings and playbooks. The agent recommends a next step when it can explain why.
 2. **Agree scope.** Confirm the target directory, source systems, approved repositories or project groups, exclusions, tools, and data handling before accessing private sources.
-3. **Map selectively.** Start with metadata. Match local repositories and remote projects using normalized URLs or stable project IDs. Follow relevant links only inside approved scope.
+3. **Select candidates.** The agent lists repositories from approved folders or project groups. Pick individual projects, accept a suggested set, add missing ones or skip all before content inspection. Review proposed repository, Jira, Confluence and other source links. For delivery, select environments and choose a mapping alone or a playbook with verified steps.
 4. **Verify and ask.** Compare user testimony with authoritative technical configuration and policy. Ask about material conflicts or gaps; do not infer ownership or approval from access.
 5. **Stage a proposal.** Prepare only useful Markdown files in approved private scratch space. Preserve existing manual content during updates.
 6. **Validate and review.** Check links, mappings, evidence, coverage, sensitive data, and a representative read-only walkthrough. In interactive modes, show the exact proposed revision.
 7. **Apply only with approval.** Apply only the reviewed files and revision after explicit approval. Otherwise leave the target unchanged.
+
+### Profiles, progress and updates
+
+Ask for a **dry run** to preview scope, likely files, estimated reads and gaps from supplied information only. It returns a chat plan without opening Lavish, reading private sources or writing files. For example, “Estimate workspace discovery for a folder with 12 direct checkouts and 12 origin configs.” Inventory alone takes 25 reads under those assumptions.
+
+Choose **Quick** for an inventory and links, **Standard** for onboarding, **Advanced** for delivery, dependencies and standards, or **Custom** for individual areas. Edit the proposed scope and limits before inspection. The default proposal is 200 reads, four directory levels, 20 repositories and up to 10 tracker items per application or workflow. The agent reports truncation and asks before expanding scope.
+
+Filter the current repository batch without losing selected projects. Lavish shows the stage, processed items, blocked items, cumulative read budget and remaining estimate at batch boundaries. Conflicting claims appear side by side, with sources and consequences. Critical gaps stop affected operations, blocking gaps need a decision, and optional gaps go to the summary.
+
+Back, pause and optional skip actions take effect after sending them to the agent. To resume across sessions, agree on a private directory and expiry for a minimal progress file outside the knowledge base. The agent reconfirms access and rebuilds the draft before approval.
+
+Updates compare approved source revisions and component fingerprints to focus on changes and stale evidence. The report includes scope differences, coverage and unresolved gaps. Request an English `discovery-report.md` export during an interactive build or update to include it in the reviewed proposal.
 
 ### Draft review example
 
@@ -113,7 +124,7 @@ The example uses a fictional application. Lavish shows the proposed files and th
 
 ![Lavish Editor showing draft r1, two proposed files, and unselected options to approve or request changes](images/lavish-review.png)
 
-These screenshots show one possible rendering of the skill's visual workflow in [Lavish Editor](https://github.com/kunchenguid/lavish-axi). The agent generates the actual review UI for each run.
+This screenshot illustrates the review flow in [Lavish Editor](https://github.com/kunchenguid/lavish-axi). The skill reuses a [local HTML template](../skills/workspace-discovery/assets/review.html) for scope, repository selection and draft review. The agent supplies only the current screen data. The optional Python 3 renderer uses the standard library. The template makes no external requests.
 
 ## Modes and interaction
 
@@ -153,14 +164,21 @@ For example, compare [Planner](../examples/workspace-knowledge/applications/disp
 
 A link identifies a candidate, not permission to expand scope. A repository does not necessarily equal one application. Cross-team dependencies remain references unless the user approves expanding the scope.
 
-The skill supplies discovery instructions, not bundled scanners or connectors. The report must disclose inaccessible sources, skipped areas, truncation, and uncertain mappings.
+The [local scanner](../skills/workspace-discovery/scripts/scan.py) uses Python 3 and the standard library. It lists checkout metadata first. Only the separate selected-project pass fingerprints supported manifests. Remote discovery uses available approved connectors. The report discloses inaccessible sources, skipped areas, truncation and uncertain mappings.
 
 ## Example requests
 
 - "Use workspace-discovery to prepare knowledge for the applications I work with."
+- "Find repositories under this folder and let me choose which to document. Suggest Jira and Confluence links. Map staging deployments, but skip playbooks."
 - "Update the workspace knowledge after our deployment workflow changed."
 - "Audit the application map and report broken or unsupported references. Do not change files."
 - "Use headless mode and return a proposal with open questions."
+
+## Local checks for contributors
+
+Run `python3 -I skills/workspace-discovery/scripts/validate_knowledge.py examples/workspace-knowledge --budget 50` to check the fictional knowledge base. The validator reads non-hidden Markdown files up to 1 MiB, checks ordinary inline `.md` links, simple heading fragments, backtick-ID index rows and outcome names. It does not check external destinations, policy accuracy or procedure safety. See the [activation probes](../tests/activation.md) for positive and negative agent scenarios.
+
+From the repository root, run `python3 tests/test_discovery.py` for scanner and checkpoint fixtures. For the optional live integration test, make `lavish-axi` available on `PATH`, provide a locally resolvable `playwright-core` and Chromium (set `CHROMIUM` to its executable if necessary), then run `node tests/lavish.cjs`. This uses a temporary loopback session and synthetic data. Neither Playwright nor a test browser is required for ordinary text-mode discovery.
 
 ## Installation
 

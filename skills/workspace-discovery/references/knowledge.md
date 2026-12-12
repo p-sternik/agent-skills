@@ -13,6 +13,8 @@ Use approved private scratch space; audit produces findings only. Create a page 
 
 ## Evidence and updates
 
-State scope, sources and actual last verification date; label partial checks. Cite risky claims inline with credential-free links or paths and revisions. Distinguish verified facts from testimony (role, date, scope; no transcript or unnecessary personal data). Localize new descriptive content and headings; preserve original quotations.
+For incremental updates retain relevant stable source IDs, revisions or scoped file fingerprints alongside their claims. When a dependency view is selected, include a compact diagram of verified component relationships on the relevant page. Label the direction and evidence for each edge. Use a text edge list if diagrams are unsupported; separate unverified links. Prefer inline SVG for the visual review.
+
+State scope, sources and actual last verification date; label partial checks. Place selected canonical repository, tracker, documentation and delivery links beside the relevant mapping or task. Cite risky claims inline with credential-free links or paths and revisions. Distinguish verified facts from testimony (role, date, scope; no transcript or unnecessary personal data).
 
 Update only changed sections. Preserve manual facts and stronger evidence. Flag stale or inaccessible sources, conflicts and proposed removals for review. Unchanged evidence needs no rewrite; refresh dates only after verification.
