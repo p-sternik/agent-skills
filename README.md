@@ -32,6 +32,12 @@ The skill will not download or run the Lavish `npx` runner unless you explicitly
 
 The agent interviews you first, confirms the source scope, and proposes a knowledge base. It does not silently scan every accessible repository or apply a draft without approval.
 
+**Visual interview preview** (fictional workspace):
+
+![Lavish Editor showing the Workspace Discovery interview: role, first application, and allowed source](readme/images/lavish-interview.png)
+
+[See the draft review screen](readme/workspace-discovery.md#draft-review-example).
+
 ## Install for other agents
 
 Run the command for the agent you use:

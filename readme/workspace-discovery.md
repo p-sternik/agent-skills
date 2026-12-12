@@ -107,6 +107,14 @@ The detailed file contracts and update rules are in [`references/knowledge.md`](
 6. **Validate and review.** Check links, mappings, evidence, coverage, sensitive data, and a representative read-only walkthrough. In interactive modes, show the exact proposed revision.
 7. **Apply only with approval.** Apply only the reviewed files and revision after explicit approval. Otherwise leave the target unchanged.
 
+### Draft review example
+
+The example uses a fictional application. Lavish shows the proposed files and the draft revision before any workspace write. Choose whether to approve that revision or request changes, add the decision, and then select **Send to Agent**.
+
+![Lavish Editor showing draft r1, two proposed files, and unselected options to approve or request changes](images/lavish-review.png)
+
+These screenshots show one possible rendering of the skill's visual workflow in [Lavish Editor](https://github.com/kunchenguid/lavish-axi). The agent generates the actual review UI for each run.
+
 ## Modes and interaction
 
 ### Work modes
